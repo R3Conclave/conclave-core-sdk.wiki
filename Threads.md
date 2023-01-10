@@ -1,6 +1,6 @@
 # Using threads in enclaves
 
-## Writing thread safe enclaves
+## Writing thread-safe enclaves
 
 Writing a thread safe enclave is no different to writing any other thread safe code in Java as all the usual concurrency
 tools are available. However, concurrency must be manually enabled or all calls that enter the enclave will execute
