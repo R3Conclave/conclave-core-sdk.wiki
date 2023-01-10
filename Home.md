@@ -48,6 +48,4 @@ If you need help:
 - Discuss everything about Conclave on [this public mailing list](https://groups.io/g/conclave-discuss). You can also use the mailing list to discuss SGX and other TEE technologies.
 
 
-[:fontawesome-solid-paper-plane: Join conclave-discuss@groups.io](https://groups.io/g/conclave-discuss){: .md-button }
-[:fontawesome-solid-paper-plane: Email us directly](mailto:conclave@r3.com){: .md-button }
-[:fontawesome-brands-discord: Join us on Discord](https://discord.gg/zpHKkMZ8Sw){: .md-button }
+
