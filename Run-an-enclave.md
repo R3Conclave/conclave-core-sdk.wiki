@@ -160,14 +160,14 @@ The hello world sample has been [configured](https://github.com/R3Conclave/concl
 the mode using the `enclaveMode` Gradle parameter. For example, you can compile the host for simulation mode with
 the command:
 
-=== "Linux/macOS"
+**Linux/macOS**
 
     ```bash
     ./gradlew :host:bootJar -PenclaveMode=simulation
     ```
     Replace `simulation` with `debug` for debug mode.
 
-=== "Windows"
+**Windows**
 
     ```bash
     gradlew.bat :host:bootJar -PenclaveMode=simulation
@@ -179,13 +179,13 @@ This generates the host JAR at `host/build/libs/host-simulation.jar`.
 
 #### Build the enclave in release mode
 
-For *release* mode, the sample application is configured (in the `build.gradle` of the `enclave` subproject) to use
+For the *release* mode, the sample application is configured (in the `build.gradle` of the `enclave` subproject) to use
 external code signing. Note that *external code signing is optional*.
 See [enclave signing](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Signing) for more information on external signing.
 
 To generate `host-release.jar`:
 
-=== "Linux/macOS"
+**Linux/macOS**
 
     1. Install [OpenSSL](https://www.openssl.org/source/) on your system if it's not already installed.
     2. Build the signing material:
@@ -201,7 +201,7 @@ To generate `host-release.jar`:
     ./gradlew :host:bootJar -PenclaveMode="release"
     ```
 
-=== "Windows"
+**Windows**
 
     1. Install [OpenSSL](https://www.openssl.org/source/) on your system if it's not already installed.
     2. Build the signing material:
@@ -219,12 +219,12 @@ To generate `host-release.jar`:
 
 ### Run the enclave in other modes
 
-=== "Linux"
+**Linux**
 
     On a Linux machine that meets the [system requirements](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes#system-requirements), you 
     can run your app in all modes the same way as in mock mode.
 
-=== "macOS"
+**macOS**
 
     You need a Linux environment to run the host in simulation mode. This section describes how to create such an
     environment using Conclave's Docker integration.
@@ -254,7 +254,7 @@ To generate `host-release.jar`:
        run from inside the container, and the host JAR will be named `host-simulation.jar` rather than `host-mock.jar`.
     4. Press `CTRL+D` to exit the container when finished.
 
-=== "Windows"
+**Windows**
 
     You need a Linux environment to run the host in simulation mode. This section describes how to create such an
     environment using Conclave's Docker integration.
@@ -303,7 +303,7 @@ The client build is independent of the mode. The only difference is that the enc
 signer, which will be reflected in the enclave constraint provided to the client.
 
 
-=== "Linux/macOS"
+*Linux/macOS*
 
     1. When you run the host, you should see the new code signer in the output:
     ```bash hl_lines="3"
@@ -324,7 +324,7 @@ signer, which will be reflected in the enclave constraint provided to the client
     ```bash
     java -jar client/build/libs/client.jar "S:4924CA3A9C8241A3C0AA1A24A407AA86401D2B79FA9FF84932DA798A942166D4 PROD:1 SEC:INSECURE" reverse-me
     ```
-=== "Windows"
+**Windows**
 
     1. When you run the host, you should see the new code signer in the output:
     ```bash hl_lines="3"
