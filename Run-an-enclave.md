@@ -5,7 +5,7 @@
 
 This tutorial describes how to compile and run the
 [sample hello world app](https://github.com/R3Conclave/conclave-tutorials/tree/HEAD/hello-world).
-This application contains an enclave that reverses a string provided by the client and passes it back.
+This application contains an enclave that reverses a string.
 
 
 ## Prerequisites
@@ -50,7 +50,7 @@ BUILD SUCCESSFUL in <SECONDS>s
 
 ## Run the host
 
-Like all Conclave applications, this sample app has an [enclave and a client](architecture.md#primary-entities). The
+Like all Conclave applications, this sample app has an [enclave and a client](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Architecture#primary-entities). The
 enclave runs inside a host, which is also a part of the sample application.
 
 To run the host:
@@ -87,7 +87,7 @@ The web server loads the enclave and waits for requests from the client. You wil
   - Product ID: 1
   - Revocation level: 0
 ```
-This output is the [remote attestation](enclaves.md#remote-attestation), an object which proves certain information
+This output is the [remote attestation](https://github.com/R3Conclave/conclave-core-sdk/wiki/Confidential-Computing#remote-attestation), an object which proves certain information
 about the enclave. The private key corresponding to the ```Session encryption key``` is only available
 inside the enclave. The client will use the public key corresponding to the ```Session encryption key``` to encrypt
 data and send it to the enclave.
@@ -100,7 +100,7 @@ You can confirm that the server started up when you see the following output:
 
 The host is ready to communicate with the client on http://localhost:8080.
 
-Now you can [run the client](#run-the-client).
+Now you can run the client.
 
 ## Run the client
 
@@ -143,20 +143,20 @@ The sample application reversed the string securely and confidentially by these 
 
 ## Beyond mock mode
 
-In the previous section, you run the sample application in [mock mode](enclave-modes.md). Mock mode, as the name
+In the previous section, you run the sample application in mock mode. Mock mode, as the name
 suggests, isn't secure at all.
 
-This section describes how to build and run the sample in other [enclave modes](enclave-modes.md), namely
+This section describes how to build and run the sample in other, namely
 simulation, debug, and release.
 
 You can learn to develop enclaves on Windows, macOS, or Linux. However, to develop secure Conclave applications, you 
 must use Linux 5.11 or higher, which has in-kernel SGX support.
 
-*Check these [system requirements](enclave-modes.md#system-requirements) for each enclave mode.*
+*Check these [system requirements](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes) for each enclave mode.
 
 ### Build the enclave in other modes
 
-The hello world sample has been [configured](enclave-modes.md#set-the-enclave-mode) such that you can define
+The hello world sample has been [configured](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes#set-the-enclave-mode) such that you can define
 the mode using the `enclaveMode` Gradle parameter. For example, you can compile the host for simulation mode with
 the command:
 
@@ -181,7 +181,7 @@ This generates the host JAR at `host/build/libs/host-simulation.jar`.
 
 For *release* mode, the sample application is configured (in the `build.gradle` of the `enclave` subproject) to use
 external code signing. Note that *external code signing is optional*.
-See [enclave signing](signing.md) for more information on external signing.
+See [enclave signing](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Signing) for more information on external signing.
 
 To generate `host-release.jar`:
 
@@ -221,8 +221,8 @@ To generate `host-release.jar`:
 
 === "Linux"
 
-    On a Linux machine that meets the [system requirements](enclave-modes.md#system-requirements), you can run your
-    app in all the modes the same way as in mock mode.
+    On a Linux machine that meets the [system requirements](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes#system-requirements), you 
+    can run your app in all modes the same way as in mock mode.
 
 === "macOS"
 
@@ -281,7 +281,7 @@ To generate `host-release.jar`:
       the container, and the host JAR is named `host-simulation.jar` rather than `host-mock.jar`.
     4. Press `CTRL+D` to exit the container when finished.
 
-    Alternatively, you can also install the Windows subsystem for Linux (2) and download Ubuntu 20.04 from the Windows
+    Alternatively, you can install the Windows subsystem for Linux (2) and download Ubuntu 20.04 from the Windows
     store. From there, you can launch an Ubuntu 20.04 shell from the start menu and build or run Conclave applications
     as in a native Linux environment.
     Instructions for installing WSL-2 can be found [here](https://docs.microsoft.com/en-us/windows/wsl/install).
@@ -349,16 +349,6 @@ signer, which will be reflected in the enclave constraint provided to the client
 ## Next steps
 
 Now you know how to build and run the hello world sample, see how it is implemented in
-[Writing hello world](writing-hello-world.md).
+[Writing hello world](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave).
 
-You can also learn more about enclaves [here](enclaves.md.).
-
-## Got this far? Join the community
-
-You can ask your questions on our Discord server. Conclave's development team answers your questions during UK
-business hours (GMT 0900-1700).
-
-You can discuss everything about Conclave on our mailing list. You can also use the mailing list to discuss SGX and
-other Trusted Execution Environment (TEE) technologies.
-
-
+You can also learn more about enclaves [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Confidential-Computing).
