@@ -427,7 +427,7 @@ To use a mock enclave and test on a non-Linux platform, remove `@EnabledOnOs(OS.
 ./gradlew -PenclaveMode=mock host:test
 ```
 
-!!!Note
+**Note**
 
     To run the tests in a simulated SGX environment on a non-Linux machine, you can use Docker, which manages Linux
     VMs for you. See the [system requirements](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes#system-requirements) and instructions
