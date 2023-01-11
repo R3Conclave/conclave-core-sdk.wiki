@@ -5,7 +5,7 @@ Welcome to the Conclave documentation. These pages cover what problems Conclave 
 ## Why Conclave?
 
 Data owners lose absolute control over their information when they share it with third parties.
-[Conclave](https://www.conclave.net/) helps data owners to regain control by enabling users to build, deploy, and integrate privacy-first applications at scale.
+Conclave helps data owners to regain control by enabling users to build, deploy, and integrate privacy-first applications at scale.
 
 With Conclave, you can build:
 
@@ -36,14 +36,7 @@ developers. Take a look at the source code on [this GitHub repository](https://g
 
 ## Getting started
 
-Take a look at the [hello world sample](running-hello-world.md) to get started with Conclave.
-
-## Get help with Conclave
-
-If you need help:
-
-- Ask questions on [Discord](https://discord.gg/zpHKkMZ8Sw). Conclave's development team answers questions during UK business hours (GMT 0900-1700).
-- Discuss everything about Conclave on [this public mailing list](https://groups.io/g/conclave-discuss). You can also use the mailing list to discuss SGX and other TEE technologies.
+Take a look at the [hello world sample](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave) to get started with Conclave.
 
 
 
