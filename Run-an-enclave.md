@@ -28,13 +28,13 @@ cd conclave-tutorials/hello-world
 ```
 4. Generate a fat JAR for the host and client using the `:bootJar` and `:shadowJar` tasks.
 
-=== "Linux/macOS"
+**Linux/macOS**
 
     ```bash
     ./gradlew :host:bootJar :client:shadowJar
     ```
 
-=== "Windows"
+**Windows**
 
     ```bash
     gradlew.bat :host:bootJar :client:shadowJar
