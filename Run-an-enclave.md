@@ -303,7 +303,7 @@ The client build is independent of the mode. The only difference is that the enc
 signer, which will be reflected in the enclave constraint provided to the client.
 
 
-*Linux/macOS*
+**Linux/macOS**
 
     1. When you run the host, you should see the new code signer in the output:
     ```bash hl_lines="3"
