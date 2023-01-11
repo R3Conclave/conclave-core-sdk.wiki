@@ -5,9 +5,8 @@
 
 This tutorial describes how to compile and run the
 [sample hello world app](https://github.com/R3Conclave/conclave-tutorials/tree/HEAD/hello-world).
-This application contains an enclave which reverses a string provided by the client and passes it back.
+This application contains an enclave that reverses a string provided by the client and passes it back.
 
-If you get stuck at any step, please [talk to us on Discord](https://discord.gg/zpHKkMZ8Sw).
 
 ## Prerequisites
 
