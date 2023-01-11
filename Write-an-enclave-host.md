@@ -4,8 +4,8 @@
 
 Complete the following tutorials:
 
-* [Running your first enclave](running-hello-world.md).
-* [Writing your first enclave](writing-hello-world.md).
+* [Run an enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
+* [Write an enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave).
 
 ## Introduction
 
@@ -17,14 +17,14 @@ The host is responsible for:
 2. Persisting data to disk.
 3. Passing messages between the enclave and its clients.
 
-[Conclave web host](conclave-web-host.md) is a built-in web host that manages these tasks for simple use cases.
+[Conclave web host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-web-host) is a built-in web host that manages these tasks for simple use cases.
 You can implement a custom host for complex use cases.
 
 ## Project setup
 
 To implement a simple host server using raw sockets:
 
-1. Create a new Conclave project using [Conclave Init](conclave-init.md) and implement your enclave.
+1. Create a new Conclave project using [Conclave Init](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Init) and implement your enclave.
 2. Create a main class for the new host.
 ```java
 package com.example.tutorial.host;
@@ -73,17 +73,17 @@ dependencies {
 ## Implementing the client
 
 Use the [`EnclaveClient`](api/-conclave%20-core/com.r3.conclave.client/-enclave-client/index.html) class 
-to manage communication with the enclave. It deals with the encryption of [Conclave Mail](mail.md) messages and
-simplifies enclave restarts.
+to manage communication with the enclave. It deals with the encryption of
+[Conclave Mail](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Mail) messages and simplifies enclave restarts.
 
 You can use the [`EnclaveTransport`](api/-conclave%20-core/com.r3.conclave.client/-enclave-transport/index.html) 
 interface to handle the details of the transport layer to the host.
 The [`EnclaveClient.start`](api/-conclave%20-core/com.r3.conclave.client/-enclave-client/start.html) method needs an 
 implementation of the `EnclaveTransport` class. For example, if the enclave is running behind the
-[Conclave web host](conclave-web-host.md), then the client needs to use the
+[Conclave web host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-web-host), then the client needs to use the
 [`WebEnclaveTransport`](api/-conclave%20-core/com.r3.conclave.client.web/-web-enclave-transport/index.html) class.
 
-This sample uses a simple, socket-based `EnclaveTransport`. It requires `host` and `port` parameters. It 
+This sample uses a simple, socket-based `EnclaveTransport`. It requires `host` and `port` parameters.
 
 ```java
 public class MyEnclaveTransport implements EnclaveTransport, Closeable {
@@ -303,17 +303,16 @@ if (Files.exists(enclaveStateFile)) {
 
 In this tutorial, you can pass the parameters of `EnclaveHost.start` method from the command line. The first 
 parameter is a reference to the host directory, which will contain the file for the enclave's
-[encrypted file system](persistence.md#conclave-filesystems) and a file for the enclave's
-[sealed state](persistence.md#persistent-map). This parameter is optional.
+[encrypted file system](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence#conclave-filesystems) and a file for the enclave's
+[sealed state](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence#persistent-map). This parameter is optional.
 
-!!!Note
+**Note**
 
-    The enclave's sealed state should ideally be stored in a database and committed as part of the same transaction 
-    that processes outbound Mail from the enclave. This is why the sealed state parameter is a byte array and not a 
-    file path. You can find more information about this [here](persistence.md).
+The enclave's sealed state should ideally be stored in a database and committed as part of the same transaction that processes outbound Mail from the enclave. This is why the sealed state parameter is a byte array and not a file path. You can find more information about this
+[here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence#enclave-persistence).
 
-The second command line parameter is for the URL to the [Key Derivation Service (KDS)](kds-configuration.md). You 
-can leave out this parameter if your enclave doesn't use the KDS.
+The second command line parameter is for the URL to the
+[Key Derivation Service (KDS)](https://github.com/R3Conclave/conclave-core-sdk/wiki/Key-Derivation-Service-(KDS)). You can leave out this parameter if your enclave doesn't use the KDS.
 
 Call `enclaveHost.start`:
 
@@ -441,11 +440,11 @@ implementation doesn't use a routing hint, as only one client exists.
 The `deliverMail` method throws a
 [`MailDecryptionException`](api/-conclave%20-core/com.r3.conclave.mail/-mail-decryption-exception/index.html) if the 
 enclave cannot decrypt the Mail bytes. You need to notify this exception so that the client can send back a
-response value of 2, which the [earlier implementation of `sendMail`](#sendmail) expects.
+response value of 2, which the earlier implementation of `sendMail` expects.
 
 ### Mail commands
 
-Now you need to implement the Mail commands [introduced earlier](#starting-the-enclave) where the call to
+Now you need to implement the Mail commands introduced earlier where the call to
 `EnclaveHost.start` references a `processMailCommands` method:
 
 ```java
