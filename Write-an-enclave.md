@@ -1,15 +1,15 @@
 # Writing the sample enclave
 
 ## Prerequisites
-* Complete the [Running your first enclave](running-hello-world.md) tutorial.
+* Complete the [Running an enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave) tutorial.
 
 ## Introduction
 
 Use this tutorial to:
 
-* Set up a new Conclave project using [Conclave Init](conclave-init.md).
+* Set up a new Conclave project using [Conclave Init](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Init).
 * Modify the files to create an implementation of the Conclave *sample application* which we explored in the
-  [previous tutorial](running-hello-world.md).
+  [previous tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
 
 The client is a command line app for simplicity. You can implement your client as a GUI app or integrate it with 
 another program.
@@ -141,13 +141,11 @@ The second method in the enclave implementation overrides the
 [`receiveMail`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/receive-mail.html) method. Messages enter the 
 enclave through this method.
 
-The host calls this method to send messages to the enclave and uses the [Conclave Mail](architecture.md#mail)
-API for encryption and authentication of messages. The enclave in this tutorial uses the
+The host calls this method to send messages to the enclave and uses the [Conclave Mail](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Mail) API for encryption and authentication of messages. The enclave in this tutorial uses the
 [`postMail`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/post-mail.html) method to reply to the host. 
 The host then sends the encrypted reply to the appropriate client. This tutorial handles transport using the built-in
-[conclave web host](conclave-web-host.md), which allows clients to send and receive Mail items via a simple REST API.
-You can also use other methods of transport. See [writing your own host](writing-your-own-enclave-host.md)
-for an example using plain TCP sockets.
+[conclave web host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-web-host), which allows clients to send and receive Mail items via a simple REST API.
+You can also use other methods of transport. See [writing your own host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave-host) for an example using plain TCP sockets.
 
 The [`receiveMail`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/receive-mail.html) method in this example 
 works as follows:
@@ -337,7 +335,7 @@ java -jar client/build/libs/client.jar \
   reverse-me
 ```
 
-Please refer to [Running your first enclave](running-hello-world.md) for expected output and other information on these
+Please refer to [Running your first enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave) for expected output and other information on these
 commands.
 
 ## Testing
@@ -355,7 +353,7 @@ specific OS, it's an ideal method for cross-platform unit testing.
 Conclave supports building and running tests within the enclave project itself. When you define tests as part of 
 your enclave project, Conclave loads the enclave classes along with the tests. Conclave detects this
 configuration and automatically enables mock mode for the enclave and test host. You don't need to explicitly
-specify [mock mode](mockmode.md) for your project.
+specify [mock mode](https://github.com/R3Conclave/conclave-core-sdk/wiki/Mock-Mode) for your project.
 
 To use this functionality, simply create an instance of the enclave as usual by calling
 [`EnclaveHost.load`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/load.html) inside your test class.
@@ -432,5 +430,5 @@ To use a mock enclave and test on a non-Linux platform, remove `@EnabledOnOs(OS.
 !!!Note
 
     To run the tests in a simulated SGX environment on a non-Linux machine, you can use Docker, which manages Linux
-    VMs for you. See the [system requirements](enclave-modes.md#system-requirements) and instructions
-    for [compiling and running the host](running-hello-world.md#beyond-mock-mode).
+    VMs for you. See the [system requirements](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes#system-requirements) and instructions
+    for [compiling and running the host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
