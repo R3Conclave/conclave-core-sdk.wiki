@@ -22,6 +22,8 @@ larger enclave size. Therefore, JavaScript and Python are not enabled by default
 following line to your enclave `build.gradle`.
 
 **Javascript**
+
+
     ```groovy hl_lines="4"
     conclave {
         productID = 1
@@ -30,6 +32,8 @@ following line to your enclave `build.gradle`.
     }
     ```
 **Python**
+
+
     ```groovy hl_lines="4"
     conclave {
         productID = 1
