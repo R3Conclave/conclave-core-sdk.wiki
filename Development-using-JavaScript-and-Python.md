@@ -1,24 +1,24 @@
 # Running JavaScript and Python code inside an enclave
 
-When you use the `graalvm-native-image` runtime you have the option to enable JavaScript or Python language support.
-When enabled you can create a context in which you can load and execute a JavaScript or Python source module.
+When you use the `graalvm-native-image` runtime, you have the option to enable JavaScript or Python language support.
+When enabled, you can create a context in which you can load and execute a JavaScript or Python source module.
 This module can either run to completion and terminate, or it can define a set of functions and variables that
 can subsequently be called and accessed from your Java enclave code.
 
 ## Modifying the sample enclave to use JavaScript/Python
 
-The [sample "hello world" enclave](writing-hello-world.md) took us through a tutorial on how to write an
-enclave that takes a string, reverses it and returns it via the host to the client. In this section we
+The [sample "hello world" enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave) took us through a tutorial on how to write an
+enclave that takes a string, reverses it, and returns it via the host to the client. In this section, we
 will take the code from the sample and modify it to reverse the string using JavaScript and Python to replace the
 existing Java `reverse()` function.
 
-Make sure you've already run through the [tutorial](writing-hello-world.md) and have a working sample
+Make sure you've already run through the [tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave) and have a working sample
 application as a starting point.
 
 ### Enable JavaScript/Python in the conclave configuration
 
 Enabling JavaScript or Python support in an enclave requires pulling in a number of dependencies that result in a
-larger enclave size. Therefore, JavaScript and Python are not enabled by default. In order to enable support add the
+larger enclave size. Therefore, JavaScript and Python are not enabled by default. To enable support, add the
 following line to your enclave `build.gradle`.
 
 === "Javascript"
@@ -38,7 +38,7 @@ following line to your enclave `build.gradle`.
     }
     ```
 
-See [here more details on enclave configuration](enclave-configuration.md).
+More details on enclave configuration are available on [this page](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration).
 
 ### Import the GraalVM SDK classes
 
@@ -59,7 +59,8 @@ The next step is to define and parse our JavaScript/Python code. Once we have do
 to Java which allow us to access the functions and variables that are defined within the JavaScript/Python
 code. Add a constructor that prepares the JavaScript/Python context:
 
-=== "Javascript"
+**Javascript**
+
     ```java hl_lines="4-15"
         // We store the previous result to showcase that the enclave internals can be examined in a mock test.
         byte[] previousResult;
@@ -80,7 +81,8 @@ code. Add a constructor that prepares the JavaScript/Python context:
         @Override
         protected byte[] receiveFromUntrustedHost(byte[] bytes) {
     ```
-=== "Python"
+**Python**
+
     ```java hl_lines="4-12"
         // We store the previous result to showcase that the enclave internals can be examined in a mock test.
         byte[] previousResult;
@@ -109,7 +111,7 @@ code. Add a constructor that prepares the JavaScript/Python context:
         @Override
         protected void receiveMail(long id, EnclaveMail mail, String routingHint) {
             // This is used when the host delivers a message from the client.
-            // First, decode mail body as a String.
+            // First, decode the Mail body as a String.
             final String stringToReverse = new String(mail.getBodyAsBytes());
             // Reverse it and re-encode to UTF-8 to send back.
             final byte[] reversedEncodedString = reverse(stringToReverse).getBytes();
@@ -142,8 +144,7 @@ member variable.
     protected void receiveMail(long id, EnclaveMail mail, String routingHint) {
 ```
 
-Finally, run the sample code as described in the tutorial. The result should be the same: the string passed 
-as an argument to the client is reversed and returned to the client.
+Finally, run the sample code as described in the tutorial.
 
 !!! Warning
     Build times can be quite long when running in simulation mode. For productivity reasons,
@@ -164,15 +165,15 @@ for detailed instructions on how to use this capability.
 
 !!! note
     The functionality described on this page involves JIT compilation within the secure enclave. Due to the
-    unavailability of the CPUID instruction in SGX enclaves, some optimisations which depend on the presence of
-    certain instruction set extensions may not take place and performance may be degraded.
+    unavailability of the CPUID instruction in SGX enclaves, some optimizations which depend on the presence of
+    certain instruction set extensions may not take place, and performance may be degraded.
 
 !!! warning
     The processor of the host system must support the SSE and SSE2 instruction set extensions. If these extensions
     are not present, the enclave may abort unexpectedly.
 
 !!! warning
-    Python support is limited and there are known vulnerabilities in the `pip` version used by our GraalVM version.
+    Python support is limited, and there are known vulnerabilities in the `pip` version used by our GraalVM version.
     At this point, there are no known versions of `pip` that have those vulnerabilities fixed, so it should be
     used at the user's risk.
 
