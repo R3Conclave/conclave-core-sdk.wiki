@@ -1,5 +1,10 @@
 # Release notes
 
+##1.3.1
+
+To make deploying enclaves built with Conclave easier, files containing the enclave code hash and signer are now generated when an enclave is built. See [here](https://docs.conclave.net/enclave-configuration.html#enclave-build-process) for more information.
+Added support for the Intel PCCS (Provisioning certificate caching service) and Intel DCAP plugin. See [here](https://docs.conclave.net/dcap.html#intel-dcap-client--pccs) for more information.
+
 ## 1.3
 
 1. :tada: **The Conclave Core SDK is now open source!** :tada: Read our
