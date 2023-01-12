@@ -173,15 +173,15 @@ sequenceDiagram
     
 -->
 
-![sequence diagram](images/sequence.png)
+![Conclave sequence diagram](https://user-images.githubusercontent.com/108324937/211986044-24b38584-dd1a-4a7a-9575-bd984f2cf7a7.png))
 
 1. When you use SGX in a machine for the first time, the host interacts with the cloud provider or Intel to retrieve
    certificates to prove authenticity.
 2. The host then sends a remote attestation ([`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html))
    to the client.
 3. The client verifies the remote attestation and optionally asks Intel if the hardware setup of the machine is still
-   secure or if there are known vulnerabilities (see [renewability](renewability.md)). This step can be repeated as 
-   often as the client wants.
+   secure or if there are known vulnerabilities (see [renewability](https://github.com/R3Conclave/conclave-core-sdk/wiki/Renewability-and-TCB-Recovery). 
+   This step can be repeated as often as the client wants.
 4. The client communicates to the enclave through the host by using encrypted messages and responses.
 
 ### Conclave Mail
