@@ -49,7 +49,7 @@ Azure [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Machine-setup-
 using it by reading the enclave's source code. In practice, the user may wish to outsource this to a 
 third-party auditor.
 
-![arch-diagram](https://user-images.githubusercontent.com/108324937/211984527-89441344-1608-42d8-a677-8f3cd07b7a67.png)
+![Conclave-architecture-diagram1](https://user-images.githubusercontent.com/108324937/211984527-89441344-1608-42d8-a677-8f3cd07b7a67.png)
 
 
 In the above diagram, the orange-shaded boxes are untrusted and could attack the enclave. In Conclave's threat model,
