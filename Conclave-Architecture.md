@@ -1,6 +1,6 @@
 # Architecture overview
 
-This page covers the basic architecture of Conclave, a [Confidential Computing](enclaves.md) platform.
+This page covers the basic architecture of Conclave, a [Confidential Computing](https://github.com/R3Conclave/conclave-core-sdk/wiki/Confidential-Computing) platform.
 
 ## Primary entities
 
@@ -43,13 +43,14 @@ attestation.
 
 **Cloud provider.** A cloud provider needs to support SGX for Conclave to be usable. They may operate their
 provisioning servers that take over from Intel's servers. You can find the instructions to use Conclave on Microsoft 
-Azure [here](machine-setup.md).
+Azure [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Machine-setup-for-Azure-deployment).
 
 **Auditor.** In a pure enclave-oriented model, the user is responsible for understanding what the enclave does before
 using it by reading the enclave's source code. In practice, the user may wish to outsource this to a 
 third-party auditor.
 
 ![Architecture Diagram](images/arch-diagram.png)
+
 
 In the above diagram, the orange-shaded boxes are untrusted and could attack the enclave. In Conclave's threat model,
 the host, the operating system, the BIOS, the drivers, and other peripherals are untrusted.
