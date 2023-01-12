@@ -180,7 +180,7 @@ sequenceDiagram
 2. The host then sends a remote attestation ([`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html))
    to the client.
 3. The client verifies the remote attestation and optionally asks Intel if the hardware setup of the machine is still
-   secure or if there are known vulnerabilities (see [renewability](https://github.com/R3Conclave/conclave-core-sdk/wiki/Renewability-and-TCB-Recovery). 
+   secure or if there are known vulnerabilities (see [renewability](https://github.com/R3Conclave/conclave-core-sdk/wiki/Renewability-and-TCB-Recovery)). 
    This step can be repeated as often as the client wants.
 4. The client communicates to the enclave through the host by using encrypted messages and responses.
 
@@ -189,7 +189,7 @@ sequenceDiagram
 Clients must securely communicate with enclaves without the host spying on the messages. Conclave uses Conclave Mail to
 send and receive encrypted messages between a client and an enclave. Conclave Mail makes communication between enclaves
 and clients easier, more secure, and more efficient when compared to classical architectures like HTTPS. Learn more 
-about Conclave Mail [here](mail.md).
+about Conclave Mail [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Mail).
 
 ### Testing and debugging
 
@@ -204,19 +204,17 @@ Conclave provides full unit testing support for enclaves. You can compile enclav
   enclaves in simulation mode.
 * **Mock**: In mock mode, the enclave class runs in the same JVM as the host. So, interactions between the enclave
   and the host are regular function calls. You can step through using a debugger and enjoy a regular Java development
-  experience. See [here](mockmode.md) for more information on using and configuring mock mode.
+  experience. See [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes#mock-mode) for more information on using and configuring mock mode.
 
-You can read more about enclave modes [here](enclave-modes.md).
+You can read more about enclave modes [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes).
 
 #### Adding logs to enclaves
 
 To add logs to an enclave, you can use:
 
-1. The [in-memory filesystem](persistence.md) to retain your logs in memory and then export them occasionally to a 
-   trusted client or another enclave.
+1. The [in-memory filesystem](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence) to retain your logs in memory and then export them occasionally to a trusted client or another enclave.
 
-2. The [persisted filesystem](persistence.md) to persist your logs. When you want to analyze the logs, you need to 
-   send the logs from the enclave to a trusted client.
+2. The [persisted filesystem](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence) to persist your logs. When you want to analyze the logs, you need to send the logs from the enclave to a trusted client.
 
 Alternatively, in sensitive applications, you can decide that nobody should receive the logs when in release mode. 
 
