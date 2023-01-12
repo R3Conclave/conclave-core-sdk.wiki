@@ -89,7 +89,7 @@ enclave restarts is no longer valid. However, this has been replaced by a more s
 the introduction of a [`persistentMap`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/get-persistent-map.html)
 inside the enclave. This is a normal `java.util.Map` object which stores
 key strings to arbitrary byte arrays. Use this map to persist data that you need available across restarts.
-[Learn more about enclave persistence](persistence.md).
+[Learn more about enclave persistence](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence).
 
 On the host side the API has changed slightly as well. Since mail acknowledgement no longer exists then the mail
 commands `AcknowledgeMail` and `AcknowledgementReceipt` have also been removed. They have been replaced by a new
