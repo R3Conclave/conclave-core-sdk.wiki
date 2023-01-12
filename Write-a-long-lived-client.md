@@ -4,9 +4,9 @@
 
 Complete the following tutorials.
 
-* [Running your first enclave](running-hello-world.md).
-* [Writing your first enclave](writing-hello-world.md).
-* [Writing your own enclave host](writing-your-own-enclave-host.md).
+* [Runn an enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
+* [Write an enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave).
+* [Write an enclave host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave-host).
 
 ## Introduction
 
