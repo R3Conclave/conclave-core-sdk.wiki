@@ -1,5 +1,5 @@
 # My menu
-* [Home][home]
+* [Home](https://github.com/R3Conclave/conclave-core-sdk/wiki)
 * [Technical documentation][techdocs]
 * [User manual][usermanual]
 
