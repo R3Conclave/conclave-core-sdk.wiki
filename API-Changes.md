@@ -216,7 +216,7 @@ if (mode == "mock") {
 }
 ```
 
-[Learn more about the changes to mock mode](mockmode.md).
+[Learn more about the changes to mock mode](https://github.com/R3Conclave/conclave-core-sdk/wiki/Mock-Mode).
 
 ## Beta 4 to 1.0
 Between beta 4 and 1.0 the API for creating mail has changed. `MutableMail` has been replaced by `PostOffice` which is a
