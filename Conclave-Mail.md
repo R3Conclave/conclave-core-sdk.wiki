@@ -53,7 +53,7 @@ the host will not be able to recalculate it.
 The initialization vector for each AES encryption is a counter. To avoid revealing any information, Conclave throws 
 an exception if the Mail message exceeds the limit of the counter.
 
-The encrypted body consists of secure data that you need to transfer between a client and an enclave. Only the
+The encrypted body consists of secure data you need to transfer between a client and an enclave. Only the
 target enclave can decrypt the encrypted body of a Mail message. The encrypted body consists of a set of 64KB packets. 
 Each packet has its authentication tag.
 
@@ -101,11 +101,11 @@ fields contain the values set by the client because they're checked before
 [`receiveMail`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/receive-mail.html) is invoked.
 
 In addition to the headers, there is also the _authenticated sender public key_. This is the public key of the client
-that sent the Mail message. It's encrypted so that the host cannot learn the client's identity.
+that sent the Mail message. It's encrypted so the host cannot learn the client's identity.
 
 ### Framing
 
-Conclave Mail delimits messages so that you can always tell where they begin and end without imposing your own framing.
+Conclave Mail delimits messages so you can always tell where they begin and end without imposing your own framing.
 This in-built framing prevents the host from tampering with the messages by detecting end-of-message characters. 
 
 ## How Conclave Mail prevents attacks on messaging
@@ -130,7 +130,7 @@ message to the enclave. This feature ensures that the host can't reorder or drop
 ### Side-channel attacks
 
 A malicious host can infer crucial information if it knows the size or timing of a message.
-Conclave guards against these types of [side-channel attacks](security.md#side-channel-attacks) as follows.
+Conclave guards against these types of [side-channel attacks](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes) as follows.
 
 Conclave pads Mail messages to a uniform size. This blocks any attempt to infer the contents of messages based on the 
 precise length of a message. By default, Conclave Mail uses a moving average size to pad messages. However, you can 
