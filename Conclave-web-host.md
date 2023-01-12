@@ -13,8 +13,11 @@ The Conclave web host includes several command line parameters which can be used
 java -jar host.jar [options]
 ```
 
-!!!note
-    If executing your project using Gradle, then arguments can be passed using the --args option. For example:
+**Note**
+
+If you are executing your project using Gradle, you can pass the arguments using the --args option. 
+
+For example:
     `./gradlew :host:run --args="--sealed-state-file=<path>"`
 
 ### `--sealed.state.file=<path>`
