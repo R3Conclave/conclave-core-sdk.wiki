@@ -81,7 +81,7 @@ Consider these questions on the working of Conclave:
 * What deployment modes are available on the journey from unit testing to production?
 * Can you deploy Conclave to the cloud?
 
-The following sections answers the above questions.
+The following sections answer the above questions.
 
 ### Remote attestation
 
@@ -103,13 +103,13 @@ encapsulates a remote attestation. The remote attestation includes the following
 
 The remote attestation encapsulated within the
 [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html) object is
-signed by Intel. So the client can have confidence about the enclave even though they obtain the
+signed by Intel. So the client can have confidence in the enclave even though they obtain the
 [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html) from an
 untrusted host.
 
 The client tests the
 [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html) against a
-set of [_constraints_](constraints.md). Constraints are represented by an
+set of [_constraints_](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Constraints). Constraints are represented by an
 [`EnclaveConstraint`](api/-conclave%20-core/com.r3.conclave.common/-enclave-constraint/index.html) object, which can 
 be read from or written to a domain-specific language suitable for embedding in config files, command line options, and 
 so on.
@@ -117,7 +117,7 @@ so on.
 When the client approves the set of constraints, it creates encrypted messages using the key in the 
 [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html) object. The 
 client establishes communication with the enclave by sending and receiving encrypted messages through the host using
-[Conclave Mail](mail.md).
+[Conclave Mail](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Mail).
 
 
 ### Deciding whether to trust an enclave
