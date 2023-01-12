@@ -21,7 +21,7 @@ Enabling JavaScript or Python support in an enclave requires pulling in a number
 larger enclave size. Therefore, JavaScript and Python are not enabled by default. To enable support, add the
 following line to your enclave `build.gradle`.
 
-=== "Javascript"
+**Javascript**
     ```groovy hl_lines="4"
     conclave {
         productID = 1
@@ -29,7 +29,7 @@ following line to your enclave `build.gradle`.
         supportLanguages = "js"
     }
     ```
-=== "Python"
+**Python**
     ```groovy hl_lines="4"
     conclave {
         productID = 1
@@ -102,10 +102,8 @@ code. Add a constructor that prepares the JavaScript/Python context:
         protected byte[] receiveFromUntrustedHost(byte[] bytes) {
     ```
 
-!!! Warning
-    This warning only applies to Python code. The context that runs the Python code must be closed before the enclave is destroyed otherwise
-    the application will hang once the method destroyEnclave is invoked. For now, the best place to close the context
-    is at the bottom of the ```receiveMail``` method as shown below:
+The context that runs the Python code must be closed before the enclave is destroyed. Otherwise, the application will hang once the method destroyEnclave is invoked. The best place to close the context is at the bottom of the ```receiveMail``` method as shown below:
+
     ```java hl_lines="13-16"
 
         @Override
@@ -146,10 +144,7 @@ member variable.
 
 Finally, run the sample code as described in the tutorial.
 
-!!! Warning
-    Build times can be quite long when running in simulation mode. For productivity reasons,
-    it is advisable to run the sample in mock mode. Before running the sample in mock mode, it is necessary
-    to:
+Build times can be quite long when running in simulation mode. For productivity reasons, it is advisable to run the sample in mock mode. Before running the sample in mock mode, it is necessary to:
 
     1. Download [graalvm-ce-java17](https://github.com/graalvm/graalvm-ce-builds/releases).
     2. Set the environment variable ```JAVA_HOME``` to point to the GraalVM that was previously downloaded. For instance, 
@@ -163,19 +158,13 @@ Conclave support for JavaScript and Python is provided by the polyglot capabilit
 the [GraalVM documentation on embedding languages](https://www.graalvm.org/reference-manual/embed-languages/)
 for detailed instructions on how to use this capability.
 
-!!! note
-    The functionality described on this page involves JIT compilation within the secure enclave. Due to the
-    unavailability of the CPUID instruction in SGX enclaves, some optimizations which depend on the presence of
-    certain instruction set extensions may not take place, and performance may be degraded.
+**Note**
 
-!!! warning
-    The processor of the host system must support the SSE and SSE2 instruction set extensions. If these extensions
-    are not present, the enclave may abort unexpectedly.
+* The functionality described on this page involves JIT compilation within the secure enclave. Due to the unavailability of the CPUID instruction in SGX enclaves, some optimizations which depend on the presence of certain instruction set extensions may not take place, and performance may be degraded.
 
-!!! warning
-    Python support is limited, and there are known vulnerabilities in the `pip` version used by our GraalVM version.
-    At this point, there are no known versions of `pip` that have those vulnerabilities fixed, so it should be
-    used at the user's risk.
+* The processor of the host system must support the SSE and SSE2 instruction set extensions. If these extensions are not present, the enclave may abort unexpectedly.
+
+* Python support is limited, and there are known vulnerabilities in the `pip` version used by our GraalVM version. At this point, there are no known versions of `pip` that have those vulnerabilities fixed, so it should be used at the user's risk.
 
     | Vulnerabilities |
     |-----------------|
