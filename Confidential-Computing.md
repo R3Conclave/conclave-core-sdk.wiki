@@ -73,7 +73,7 @@ the host machine can access. Using these keys, remote computers can encrypt mess
 be passed into the enclave via the host where they are decrypted and worked on. The owner of the host computer can't 
 read them, despite the data being processed on their hardware.
 
-Conclave calls these encrypted messages [**mails**](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Architecture), by way of analogy to encrypted e-mail, but enclaves can work with encryption in whatever way they want. The Mail API is just a utility that you don't have to use.
+Conclave calls these encrypted messages [**Mails**](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Architecture), by way of analogy to encrypted e-mail, but enclaves can work with encryption in whatever way they want. The Mail API is just a utility that you don't have to use.
 
 ### Remote attestation
 
