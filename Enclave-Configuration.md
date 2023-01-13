@@ -199,12 +199,13 @@ will be lost if the enclave restarts.
 When enabled alone, the mount point will be `/` and all files and directories will be considered
 part of the in-memory filesystem.
 
-!!! warning
-    The lower limit for the in-memory filesystem's size is 97792 bytes and the upper limit is the value of the `maxHeapSize`.
+**Note**
 
-!!! tip
-    As with `maxHeapSize` and `maxStackSize`, the size is specified in bytes, but you can put a `k`, `m`, or `g`
-    after the value to specify it in kilobytes, megabytes, or gigabytes respectively.
+The lower limit for the in-memory filesystem's size is 97792 bytes and the upper limit is the value of the `maxHeapSize`.
+
+**Note**
+
+As with `maxHeapSize` and `maxStackSize`, the size is specified in bytes, but you can put a `k`, `m`, or `g` after the value to specify it in kilobytes, megabytes, or gigabytes respectively.
 
 ### persistentFileSystemSize
 _Default:_ `0m`
@@ -233,7 +234,7 @@ _Defaults:_ `false` and `16m` respectively.
 
 The persistent map is a persistent, encrypted key-value store that his hardened against rewind attacks. Enabling the
 persistent map has potential performance implications, which is why it is disabled by default. For more information
-regarding the persistent map, see [here](persistence.md).
+regarding the persistent map, see [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Persistence).
 
 ### supportLanguages
 
@@ -248,17 +249,16 @@ The current version of conclave supports JavaScript and Python. The values for t
 default empty string, `"js"`, or `"python"` indicating the enclave should provide support for JavaScript or Python
 polyglot contexts, respectively.
 
-See [this page on running JavaScript/Python in your enclave](javascript-python.md) for details on how to use this setting.
+See [this page on running JavaScript/Python in your enclave](https://github.com/R3Conclave/conclave-core-sdk/wiki/Development-using-JavaScript-and-Python) for details on how to use this setting.
 
-### kds
+### KDS
 
 This section contains the KDS (key derivation service) configuration settings. See
-[the page on KDS configuration](kds-configuration.md) for information regarding these settings.
+[the page on KDS configuration](https://github.com/R3Conclave/conclave-core-sdk/wiki/KDS-Configuration) for information regarding these settings.
 
 ### simulation, debug and release
 
-These sections contain the settings for signing the enclave. See [the page on signing](signing.md) for information
-on these settings.
+These sections contain the settings for signing the enclave. See [the page on signing](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Signing) for information on these settings.
 
 ### reflectionConfigurationFiles
 _Default:_ empty list
@@ -267,17 +267,17 @@ A list of reflection configuration files as specified in the
 [reflection](https://www.graalvm.org/22.0/reference-manual/native-image/Reflection/#manual-configuration) section
 of Graal's reference manual.
 
-This allows for code which rely on reflection to specify which classes, methods, fields and their properties
+This allows for code that relies on reflection to specify which classes, methods, fields, and their properties
 will be available at run time.
 
 The path should be absolute or relative to the root of the enclave module.
 
-!!!warning
-    Due to a [known issue](known-issues.md), reflection configuration files must be specified using relative paths when
-    building on Windows and macOS platforms. Additionally, on Windows, paths must use forward slashes rather than the
-    usual backslashes.
+**Note**
+
+Due to a [known issue](https://github.com/R3Conclave/conclave-core-sdk/wiki/Known-Issues), reflection configuration files must be specified using relative paths when building on Windows and macOS platforms. Additionally, on Windows, paths must use forward slashes rather than the usual backslashes.
 
 ### serializationConfigurationFiles
+
 _Default:_ empty list
 
 A list of serialization configuration files as specified in Graal's
@@ -288,10 +288,9 @@ This allows to specify classes which are expected to be serialized using Java se
 
 The path should be absolute or relative to the root of the enclave module.
 
-!!!warning
-    Due to a [known issue](known-issues.md), serialization configuration files must be specified using relative paths
-    when building on Windows and macOS platforms. Additionally, on Windows, paths must use forwardslashes rather than
-    the usual backslashes.
+**Note**
+
+Due to a [known issue](https://github.com/R3Conclave/conclave-core-sdk/wiki/Known-Issues), serialization configuration files must be specified using relative paths when building on Windows and macOS platforms. Additionally, on Windows, paths must use forward slashes rather than the usual backslashes.
 
 ## Assisted configuration of Native Image builds
 
@@ -300,7 +299,7 @@ You can generate the reflection and serialization configuration files by using t
 and by running your project in mock mode. The agent will track the use of dynamic features and generate the
 configuration files.
 
-To make sure that you include all the essential classes and resources in the configuration files, you should execute
+To ensure that you include all the essential classes and resources in the configuration files, you should execute
 all the execution paths of the enclave code. You can do that by running extensive tests in mock mode. If you are not
 running the agent with tests, you can run the host as an executable JAR and trigger as much enclave logic as
 possible by sending requests from the host and the client. To create this executable Jar, you can use the [Shadow
@@ -310,7 +309,7 @@ After generating the files, you can place the configuration files in `enclave/sr
 Native Image uses these files when you build the enclave in `simulation`, `debug`, or `release` mode.
 
 Please note that running the host through Gradle and/or JUnit tests while the agent is enabled will likely cause
-Gradle, JUnit, or host's classes to be present in the configuration files.
+Gradle, JUnit, or host classes to be present in the configuration files.
 To avoid this and ensure that only enclave-related classes and resources are included, you can configure
 [filters](https://www.graalvm.org/22.0/reference-manual/native-image/Agent/#agent-advanced-usage).
 
