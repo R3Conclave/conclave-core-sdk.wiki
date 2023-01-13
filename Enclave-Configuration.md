@@ -1,8 +1,5 @@
 # Configuration options for building enclaves
 
-There are a number of different options that can be configured that affect the generation of your enclave when
-building with the Conclave Gradle plugin.
-
 The [tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave) takes you through the configuration of an enclave project step-by-step. This page details each possible option in detail and can be used as a reference when configuring your enclave.
 
 
