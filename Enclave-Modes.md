@@ -39,9 +39,9 @@ As the mock mode is pure Java, this will run on any system with a JDK installed.
 
 **macOS / Windows**
 
-    * **Install Docker** and ensure it has been added to the `PATH` environment variable.
-    * Conclave automatically uses Docker to create a Linux build environment for *building enclaves*.
-    * We recommend allocating **at least 6GB of memory** to Docker.
+1. **Install Docker** and ensure it has been added to the `PATH` environment variable.
+2. Conclave automatically uses Docker to create a Linux build environment for *building enclaves*.
+3. We recommend allocating **at least 6GB of memory** to Docker.
 
 We've provided instructions on how to run the hello-world sample in simulation mode with Docker in the [tutorials](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
 
@@ -94,4 +94,5 @@ In the Conclave samples, we define a Gradle property `enclaveMode` in the host `
         runtimeOnly project(path: ":enclave", configuration: mode)
     }
     ```
-    This allows us to default to the mock mode for fast, iterative development while retaining the ability to use other modes as necessary.
+
+This allows you to default to the mock mode for fast, iterative development while retaining the ability to use other modes as necessary.
