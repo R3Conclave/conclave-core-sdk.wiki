@@ -20,12 +20,12 @@ The table below summarizes which modes can be used in which environments.
 | OS                                                           | Mock               | Simulation                                   | Debug                     | Release                  |
 |--------------------------------------------------------------|:------------------:|:--------------------------------------------:|:-------------------------:|:------------------------:|
 | Linux (Use 5.11 or higher, which has in-kernel SGX support.) | :heavy_check_mark: | :heavy_check_mark:                           | :heavy_check_mark:        | :heavy_check_mark:       |
-| macOS                                                        | :heavy_check_mark: | :heavy_check_mark::fontawesome-brands-linux: | :heavy_multiplication_x:  | :heavy_multiplication_x: |
-| Windows                                                      | :heavy_check_mark: | :heavy_check_mark::fontawesome-brands-linux: | :heavy_multiplication_x:  | :heavy_multiplication_x: |
+| macOS                                                        | :heavy_check_mark: | :heavy_check_mark  | :heavy_multiplication_x:  | :heavy_multiplication_x: |
+| Windows                                                      | :heavy_check_mark: | :heavy_check_mark: | :heavy_multiplication_x:  | :heavy_multiplication_x: |
 
 **Note**
 
-:fontawesome-brands-linux:: Using WSL or Docker. For instructions on running simulation mode enclaves on Windows or macOS using Docker, see the [Run an enclave tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
+For instructions on running simulation mode enclaves on Windows or macOS using Docker, see the [Run an enclave tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave).
 
 Due to overheads involved with file IO in docker, Windows and macOS builds using docker may run slower than those in native Linux environments.
 
