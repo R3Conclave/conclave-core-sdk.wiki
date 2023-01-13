@@ -55,7 +55,7 @@ Make sure the C++ compiler GCC is installed. If your build system uses the aptit
 
 **NOTE**
 
-If your enclave uses reflection and/or Java serialization, some additional configuration files may be required when advancing from mock mode to other modes. See [Conclave configuration options](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration#conclave-configuration-options) and [Assisted configuration of Native Image Builds](enclave-configuration.md#assisted-configuration-of-native-image-builds) for more details.
+If your enclave uses reflection and/or Java serialization, some additional configuration files may be required when advancing from mock mode to other modes. See [Conclave configuration options](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration#conclave-configuration-options) and [Assisted configuration of Native Image Builds](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration#assisted-configuration-of-native-image-builds) for more details.
 
 ### Debug and release mode
 
