@@ -20,7 +20,7 @@ The table below summarizes which modes can be used in which environments.
 | OS                                                           | Mock               | Simulation                                   | Debug                     | Release                  |
 |--------------------------------------------------------------|:------------------:|:--------------------------------------------:|:-------------------------:|:------------------------:|
 | Linux (Use 5.11 or higher, which has in-kernel SGX support.) | :heavy_check_mark: | :heavy_check_mark:                           | :heavy_check_mark:        | :heavy_check_mark:       |
-| macOS                                                        | :heavy_check_mark: | :heavy_check_mark  | :heavy_multiplication_x:  | :heavy_multiplication_x: |
+| macOS                                                        | :heavy_check_mark: | :heavy_check_mark:  | :heavy_multiplication_x:  | :heavy_multiplication_x: |
 | Windows                                                      | :heavy_check_mark: | :heavy_check_mark: | :heavy_multiplication_x:  | :heavy_multiplication_x: |
 
 **Note**
