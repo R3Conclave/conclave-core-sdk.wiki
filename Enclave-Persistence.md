@@ -179,7 +179,8 @@ into the equivalent of disk-sector-based reads and writes.
 
 The diagram shows how this is implemented. 
 
-![](images/file-persistence.png)
+![file-persistence](https://user-images.githubusercontent.com/108324937/212617019-c90fcdf6-3c10-4436-9f71-58955ea1675c.png)
+
 
 The enclave code uses standard Java file operations to interact with the
 filesystem. The JDK converts these into calls to the host
