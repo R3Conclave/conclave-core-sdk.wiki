@@ -100,9 +100,9 @@ optionally omitted.
 Release enclaves default to having a ```signingType``` of ```externalKey``` so the configuration parameters for the
 external signing type must be specified. Alternatively the ```signingType``` can be changed to a different type. 
 
-!!! note 
-    Changing the signing type of a release enclave to ```dummyKey``` will result in an enclave that cannot be
-    used as it will never be whitelisted on an SGX platform.
+**Note**
+
+Changing the signing type of a release enclave to ```dummyKey``` will result in an enclave that cannot be used as it will never be whitelisted on an SGX platform.
 
 The configuration consists of a set of properties which depend on the signing type.
 
