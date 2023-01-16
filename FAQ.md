@@ -128,12 +128,9 @@ No. Modern Intel chips support flexible launch control that allows the owner of 
 enclaves can be loaded. For example, when you deploy to Microsoft Azure, no agreement or interaction with Intel is 
 needed, as Azure allows any self-signed enclave.
 
-!!! Note
+**Note**
 
-    Conclave's design ensures that enclave clients don't need to interact with Intel. The host interacts with Intel and
-    publishes a serialized [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html)
-    object to the clients. The Conclave client libraries embed the necessary certificates to verify Intel's signature over
-    this data, and the integrity of the object is checked automatically when it's deserialized.
+Conclave's design ensures that enclave clients don't need to interact with Intel. The host interacts with Intel and publishes a serialized `EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html) object to the clients. The Conclave client libraries embed the necessary certificates to verify Intel's signature over this data, and the integrity of the object is checked automatically when it's deserialized.
 
 ### How are upgrades performed when patches are released?
 
