@@ -241,7 +241,7 @@ The integrity check ensures that no one has tampered with the public key inside 
 does not guarantee that the KDS sent the message. To ensure the sender's authenticity, you must validate 
 the `kdsAttestationReport` field in the response.
 
-!!!Note
+**Note**
 
     Java and Kotlin developers can use the [`post office`](api/-conclave%20-core/com.r3.conclave.client/-post-office-builder/using-k-d-s.html)
     instead of the `/public` endpoint to retrieve the KDS public keys.
