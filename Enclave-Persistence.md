@@ -1,11 +1,11 @@
 # Enclave persistence
 
-The enclave does not have access to a physical disk for persisting data. Instead it must ask the host to store 
+The enclave does not have access to a physical disk for persisting data. Instead, it must ask the host to store 
 data on its behalf. This presents a problem as the host should not see the data and it may not faithfully store 
 it correctly or it may even try to deduce information if it can observe access patterns when the enclave reads or 
 writes to it.
 
-To address these issues, Conclave provides two perisistence mechanisms: the the enclave filesystem and the 
+To address these issues, Conclave provides two persistence mechanisms: the enclave filesystem and the 
 [persistent map](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/get-persistent-map.html). Both come with their 
 pros and cons. Which one to use depends on the application logic and how much the users of the enclave trust the host.
 
@@ -19,13 +19,13 @@ as a single file on the host.
 The goal of the in-memory filesystem support is to allow libraries and applications to have a simple
 'scratch space' for files to enable you to use file APIs to prepare data before it is encrypted for storage.
 
-The in-memory filesystem does not allow persistence, and it is empty every time the enclave restarts.
+The in-memory filesystem does not allow persistence. It is empty every time the enclave restarts.
 
 ### Persistent encrypted filesystem
 When you need to persist files to make them available after your enclave
 restarts, you can use the persisted filesystem.
 
-This will not map your files into the host directly, but instead creates a
+This will not map your files into the host directly. Instead, it creates a
 single encrypted file in the host filesystem containing a representation of the
 enclave filesystem in an encrypted format.
 
@@ -35,10 +35,10 @@ being read or modified by any observer outside the enclave, including the host.
 
 The actual key that is used to encrypt the filesystem is derived from one of two
 sources, based on how you configure your enclave. If you [provide the necessary
-configuration to use the Conclave KDS](kds-configuration.md) then data persisted
+configuration to use the Conclave KDS](https://github.com/R3Conclave/conclave-core-sdk/wiki/KDS-Configuration), data persisted
 in the filesystem can be accessed by your enclave regardless of which physical
-system it is running on. If you do not provide a KDS configuration then the key
-is derived from the root sealing key of the CPU, thus the filesystem data is
+system it is running on. If you do not provide a KDS configuration, the key
+is derived from the root sealing key of the CPU. Thus the filesystem data is
 bound to that particular CPU. If you are running your enclave on a system
 provided by a cloud service provider such as Azure, you should configure your
 enclave to use the KDS otherwise if the cloud service provider redeploys your
@@ -47,23 +47,21 @@ inside the enclave.
 
 ### Configuration
 
-The in-memory filesystem is enabled by default but the persistent one is not. It is enabled by specifying a size value 
-for the [`persistentFileSystemSize`](enclave-configuration.md#persistentfilesystemsize) enclave configuration. 
-Either or both filesystems can be enabled, and they will be mounted onto a single filesystem structure:
+The in-memory filesystem is enabled by default, but the persistent one is not. It is enabled by specifying a size value 
+for the [`persistentFileSystemSize`](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration#persistentfilesystemsize) enclave configuration. Either or both filesystems can be enabled, and they will be mounted onto a single filesystem structure:
 
 * If both the filesystems are enabled, the persisted filesystem will be mapped to the `/` directory and the 
   directory `/tmp` will be reserved for the in-memory filesystem. All files and directories that 
-  are written into `/tmp` directory will be considered as temporary and will be reset when the enclave restarts.
+  are written into `/tmp` directory will be considered temporary and will be reset when the enclave restarts.
   All other locations will be persisted.
 
 * If only one out of the two are enabled then that filesystem will be mounted to `/` directory and the entire 
-  structure will behave accordingly. This means if only the persistent filesystem is enabled then any changes 
+  structure will behave accordingly. This means if only the persistent filesystem is enabled, any changes 
   to`/tmp` are also persisted.
 
 On the host side, it must provide a single file to store the persistent filesystem. If using the
-[Conclave web host](conclave-web-host.md) then this is the `--filesystem.file` flag. If using
-[`EnclaveHost`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/index.html) directly 
-then this is specified in the [`start`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/start.html) method.
+[Conclave web host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-web-host), this is the `--filesystem.file` flag. If using
+[`EnclaveHost`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/index.html), this is specified in the [`start`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/start.html) method.
 
 ### Rewind attacks against the persistent filesystem
 
@@ -72,51 +70,49 @@ malicious host environment by deliberately restarting the enclave, providing an
 older image of the encrypted filesystem. Intel SGX does not provide any way for
 an enclave to determine if it has been restarted or if it has been reverted to a
 previous state. To achieve this, the enclave will need to have access to a
-security device such as a monotonic counter, or rely on a trusted external
+security device such as a monotonic counter or rely on a trusted external
 entity to keep track of the current state.
 
 ### Transactionality
 
-Writes to the persistent filesystem are made immediately, i.e. they are not transactional. This means they are fast and 
-are not buffered. However it also means changes are still persisted if the enclave subsequently throws an exception. 
+Writes to the persistent filesystem are made immediately, i.e., not transactional. This means they are fast and 
+are not buffered. However, it also means changes are persisted if the enclave subsequently throws an exception. 
 This has implications if the state of the enclave needs to be in sync with the state of its clients. If the changes 
 that were persisted are linked to mail that was supposed to be sent to clients (but was not due to the exception) then 
 the state of the clients will not be in-line. 
 
 ## Persistent Map
 
-To help prevent against rewind attacks and deal with transactionality, Conclave provides a simple
+To help prevent rewind attacks and deal with transactionality, Conclave provides a simple
 [key-value store](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/get-persistent-map.html), represented as a
 `java.util.Map` object, mapping string keys to arbitrary bytes.
 
 To prevent the host from using an older version of this map (i.e. a rewind attack), the enclave includes a small 
 amount of (hidden) data in every mail it sends to its client. The clients on their part have to keep track of this 
-data and make sure the values they receive are what was expected. If the host does restart the enclave with an 
-older version of the map then the clients will detect a mismatch. The
+data and make sure the values they receive are what was expected. If the host restarts the enclave with an 
+older version of the map, the clients will detect a mismatch. The
 [`EnclaveClient`](api/-conclave%20-core/com.r3.conclave.client/-enclave-client/index.html) class deals with all of this.
 
 Changes to the persistent map are only committed at the end of every
 [`receiveMail`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/receive-mail.html) and
 [`receiveFromUntrustedHost`](api/-conclave%20-core/com.r3.conclave.enclave/-enclave/receive-from-untrusted-host.html) call 
 where its _entire_ contents is serialized and encrypted into a single blob. This enables transactionality with 
-respect to the processing of mail but also protects against any access pattern side channel attacks. However, this 
-does come at the cost of a performance overhead and so the map should be used judiciously.
+respect to the processing of mail but also protects against any access pattern side-channel attacks. However, this 
+does come at the cost of performance overhead, so the map should be used judiciously.
 
-!!! note
+**Note**
 
-    The persistent map cannot be used if the enclave is [multi-threaded](threads.md#writing-thread-safe-enclaves) as 
-    transactionality is harder to guarantee across multiple threads. 
+The persistent map cannot be used if the enclave is [multi-threaded](https://github.com/R3Conclave/conclave-core-sdk/wiki/Threads) as transactionality is harder to guarantee across multiple threads. 
 
 ### Configuration
 
 Due to this performance penalty, and the overhead on the client, the persistent map is disabled by default and 
 needs to be enabled in the
-[enclave configuration](enclave-configuration.md#enablepersistentmap--maxpersistentmapsize). A max size for the map 
-can also be specified.
+[enclave configuration](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration#enablepersistentmap--maxpersistentmapsize). A max size for the map can also be specified.
 
 On the host side, the encrypted persistent map is represented by the "sealed state" byte array. If using the
-[Conclave web host](conclave-web-host.md) then this is the `--sealed.state.file` flag. If using
-[`EnclaveHost`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/index.html) directly then this is specified in the 
+[Conclave web host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-web-host), this is the `--sealed.state.file` flag. If using
+[`EnclaveHost`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/index.html), this is specified in the 
 [`start`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/start.html) method.
 
 ### Persistent filesystem with the persistent map
@@ -166,9 +162,8 @@ been bound to the persistent map using a hash.
 ## Sharing persistence between machines
 
 Both persisted filesystem and persistent map are by default encrypted with a key derived from the `MRSIGNER`.
-That means they can be only decryted by the enclave running on the same physical machine. To allow migration
-of persistent filesystem and persistent map between machines, a key derived from the [Key Derivation Service](kds-configuration.md)
-should be used. This must be configured before the enclave starts.
+That means they can be only decrypted by the enclave running on the same physical machine. To allow migration
+of persistent filesystem and persistent map between machines, a key derived from the [Key Derivation Service](https://github.com/R3Conclave/conclave-core-sdk/wiki/KDS-Configuration) should be used. This must be configured before the enclave starts.
 
 Using a key derived from a KDS is particularly important when running in the cloud, such as Microsoft Azure.
 There is no guarantee that if the virtual machine restarts, it will be given the same physical machine, in which
@@ -179,35 +174,35 @@ The persistent filesystem within the enclave provides the developer with access
 to the full set of Java filesystem operations. Rather than delegating the
 management of files and directories to the host environment and only encrypting
 the contents of each file, the Conclave persistent filesystem actually provides
-its own implementation of a FAT based filesystem, converting all file operations
-into the equivalent of disk sector based reads and writes.
+its own implementation of a FAT-based filesystem, converting all file operations
+into the equivalent of disk-sector-based reads and writes.
 
 The diagram shows how this is implemented. 
 
 ![](images/file-persistence.png)
 
 The enclave code uses standard Java file operations to interact with the
-filesystem. The JDK converts these into what would normally be calls to the host
+filesystem. The JDK converts these into calls to the host
 operating system via a Java native interface. Conclave intercepts these calls by
-providing a POSIX emulation layer which implements the calls by passing them to
+providing a POSIX emulation layer that implements the calls by passing them to
 a FAT filesystem library. The filesystem library converts the file operations
 into sector reads and writes inside the enclave.
 
-The enclave itself cannot persist these sector level operations as it has no
+The enclave itself cannot persist these sector-level operations as it has no
 access to a physical disk. So instead it needs to delegate this to the host.
 When delegating to the host, the enclave needs to protect the confidentiality
-and integrity of the sector data. To do this it encrypts each sector using
-AES-GCM with a key derived from either the Key Derivation Service, or with the
+and integrity of the sector data. To do this, it encrypts each sector using
+AES-GCM with a key derived from either the Key Derivation Service or with the
 root sealing key of the CPU based on the configuration provided when the enclave
 was built.
 
-Once the data has been encrypted, the order of the sectors is randomised by the
+Once the data has been encrypted, the order of the sectors is randomized by the
 enclave using the encryption key as a seed. This provides a level of protection
 against the host where an observer can gather information about the operation of
-the enclave by monitoring sector reads and writes. Without randomisation,
+the enclave by monitoring sector reads and writes. Without randomization,
 writing a large file inside the enclave would result in a number of sequential
-sector writes on the host, giving the host an idea of the size of the file and
-the amount of data being written. With randomisation, the host will still see
+sectors written on the host, giving the host an idea of the size of the file and
+the amount of data being written. With randomization, the host will still see
 the same number of sector writes from the enclave, but will not be able to
 determine that the writes all relate to the same file.
 
@@ -224,13 +219,13 @@ the file at an offset based on the sector number requested by the enclave.
 
 ## Additional information - How the persistent map works
 
-The hidden data that was previously mentioned which is sent to the clients is two random IDs. The first one is the 
-current ID for the newly serialised map and the second one is the last seen ID by that client, or rather what the
+The hidden data that was previously mentioned which is sent to the clients are two random IDs. The first one is the 
+current ID for the newly serialized map and the second one is the last seen ID by that client, or rather what the
 enclave _thinks_ is the last seen ID. The client checks that this last seen value is actually correct. Conclave 
 automatically persists its mapping of clients to last-seen-IDs as an integral and indivisible part of the persistent map.
 Thus, if the host rewinds the persistent map, it also rewinds this mapping table and thus creates the opportunity
 for clients to detect the attack.
 
-Notice that this means the client will only be able to detect a rollback after it receives a subsequent Mail from
-the enclave. Until a client receives Mail it will not be made known of the attack. Thus the more clients the enclave
-creates Mail for the more opportunities there are to detect malicious host behaviour.
+Notice that this means the client will only be able to detect a rollback after it receives subsequent Mail from
+the enclave. Until a client receives Mail, it will not be made known of the attack. Thus the more clients the enclave
+creates Mail for the more opportunities there are to detect malicious host behavior.
