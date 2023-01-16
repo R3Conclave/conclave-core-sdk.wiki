@@ -37,8 +37,8 @@ public key.
 | Field                                                 | Description                                                                                                                                   |
 |-------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | name                                                  | A name for the key. The KDS uses the name field to generate unique keys with the same master key and constraint configuration.                |
-| [masterKeyType](kds-detail.md#what-is-the-master-key) | The type of master key the KDS should use to source the master key.                                                                           |
-| [policyConstraint](constraints.md)                    | The constraint policy to apply to the key. The KDS will reveal the corresponding private key only to an enclave that meets these constraints. |
+| [masterKeyType](https://github.com/R3Conclave/conclave-core-sdk/wiki/Key-Derivation-Service-(KDS)) | The type of master key the KDS should use to source the master key.                                                                           |
+| [policyConstraint](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Constraints)                    | The constraint policy to apply to the key. The KDS will reveal the corresponding private key only to an enclave that meets these constraints. |
 
 
 `Response body`
@@ -119,8 +119,8 @@ correct constraint can't be accessed using a tampered key specification.
 |-------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | appAttestationReport                                  | The `EnclaveInstanceInfo` in Base64 of the application enclave requesting access to the private key. The KDS validates this field against the policy given in the key specification. The KDS returns the private key only if the policy check passes. |
 | name                                                  | A name for the key. The KDS uses the name field to generate unique keys with the same master key and constraint configuration.                                                                                                                        |
-| [masterKeyType](kds-detail.md#what-is-the-master-key) | The type of master key the KDS should use to source the master key.                                                                                                                                                                                   |
-| [policyConstraint](constraints.md)                    | The constraint policy to apply to the key. The KDS will reveal the keys only to an enclave that meets these constraints.                                                                                                                              |
+| [masterKeyType](https://github.com/R3Conclave/conclave-core-sdk/wiki/Key-Derivation-Service-(KDS)) | The type of master key the KDS should use to source the master key.                                                                                                                                                                                   |
+| [policyConstraint](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Constraints)                    | The constraint policy to apply to the key. The KDS will reveal the keys only to an enclave that meets these constraints.                                                                                                                              |
 
 
 `Response body`
