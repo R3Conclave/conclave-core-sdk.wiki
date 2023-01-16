@@ -23,9 +23,7 @@ perform this service for a fee.
 
 The output of the auditor can be one of:
 
-1. An enclave constraint (see the [tutorial](writing-hello-world.md)) that specifies which enclaves are acceptable for
-   use, and a description of what they do. Application developers can incorporate these enclave constraints into the
-   clients.
+1. An enclave constraint (see the [tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Write-an-enclave)) that specifies which enclaves are acceptable for use, and a description of what they do. Application developers can incorporate these enclave constraints into the clients.
 2. A full download of a client app with the constraint hard-coded.
 
 The advantage of the second approach is that the client app is also audited. This provides an extra level of
@@ -33,10 +31,7 @@ security as the service users can confirm that the client uses the enclave as ex
 The second approach also has better usability as users can download the client directly from the website of the
 auditors, establishing them as the root of trust.
 
-!!! Important
-
-    To ensure security, you should never assign the service provider as the auditor.
-    See more details [below](#how-should-my-confidential-service-ui-be-implemented-and-distributed).
+To ensure security, you should never assign the service provider as the auditor. See more details [below](#how-should-my-confidential-service-ui-be-implemented-and-distributed).
 
 ### Which cryptographic algorithms does Conclave use?
 
@@ -58,7 +53,7 @@ you can use another algorithm to encrypt/decrypt a Curve25519 private key.
 
 ### Will there be any performance impact for applications made using Conclave?
 
-Expect *slightly lower* performance. The extra security checks used by SGX reduce execution performance.
+Expect a *slightly lower* performance. The extra security checks used by SGX reduce execution performance.
 
 ### Should the data size of the enclave be small?
 
@@ -69,13 +64,12 @@ So, this is no longer an issue.
 
 The communication channels to/from the enclave are:
 
-1. The host can exchange local messages with the enclave. These local messages also include the remote attestation.
+1. The host can exchange local messages with the enclave. These local messages also include remote attestation.
 
 2. The client can use Conclave Mail to communicate with the enclave using the encryption key included in the
 remote attestation.
 
-Conclave provides a [web host](conclave-web-host.md) out of the box which uses an HTTP RESTful API for communication 
-between the enclave and the client.
+Conclave provides a [web host](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-web-host) out of the box which uses an HTTP RESTful API for communication between the enclave and the client.
 
 However, Conclave doesn't define any particular network protocol for the host to route messages to and from the network.
 Conclave Mail and serialized
@@ -100,7 +94,7 @@ the client app for download from the same server that hosts the enclave. This av
 with the client instead of the enclave.
 
 
-This constraint causes a unique difficulty when trying to implement a classical web or mobile-app service with
+This constraint causes a unique difficulty when trying to implement a classical web or mobile app service with
 enclaves. On the web, the client UI logic always comes from the same server with which it interacts.
 The user cannot control what version of the HTML and JavaScript is downloaded. As web browsers don't understand
 enclave attestations, you can't host a web server inside an enclave either (and it would be highly inefficient
@@ -121,9 +115,9 @@ Yes, in three ways:
 1. You can use JNI to load a JVM and invoke the client library.
 2. You can run your client program on top of the JVM directly. JVMs such as [GraalVM](https://www.graalvm.org/) can
 run many languages and give them transparent Java interop. These include languages like C++, Rust, Ruby, Python,
-and JavaScript that are widely different from Java.
+and JavaScript which are widely different from Java.
 3. You can compile the client library to a standalone C library that exports a standard C API by using GraalVM
-native-image. This library can then be used directly (if writing in C/C++).
+native image. This library can then be used directly (if writing in C/C++).
 
 If you need support to write clients in languages other than Java or Kotlin,
 please [talk to us on discord](https://discord.gg/zpHKkMZ8Sw).
@@ -158,7 +152,7 @@ Rolling updates are possible with container orchestration tools
 like [Kubernetes](https://docs.microsoft.com/en-us/azure/confidential-computing/confidential-nodes-aks-overview), which
 allows applications to continue to work while it is being updated.
 Stateless enclaves are easier to interchange as no state needs to be transferred to other enclave instances.
-With [KDS](kds-detail.md), you can execute state transfers on stateful enclaves as well.
+With [KDS](https://github.com/R3Conclave/conclave-core-sdk/wiki/Key-Derivation-Service-(KDS)), you can execute state transfers on stateful enclaves as well.
 
 ### Who and what will we be trusting exactly?
 
@@ -177,7 +171,7 @@ You *don't* need to trust:
 other hardware components are all untrusted in the SGX threat model.
 * The owner of the hardware on which your enclave is running. You can verify the remote attestation to ensure that the
 remote system is up to date and that the enclave is running securely.
-* R3, as Conclave is [open source](https://github.com/R3Conclave/conclave-core-sdk).
+* any software company, as Conclave is [open source](https://github.com/R3Conclave/conclave-core-sdk).
 
 ### How should I authenticate users of my enclave?
 
@@ -218,7 +212,7 @@ components of the enclave are the garbage collector (which is necessary to avoid
 pieces of code for miscellaneous tasks like the generation of stack traces.
 
 It's a good idea to keep the enclave small to reduce the chance of critical security bugs. But this logic mostly 
-applies when writing code in unsafe languages like C, C++, or when using unsafe blocks in Rust.
+applies when writing code in unsafe languages like C, and C++, or when using unsafe blocks in Rust.
 The runtime in Conclave enclaves exists mostly to prevent security bugs in the rest of the code. Additionally, the
 runtime is itself written in Java. So, the same components that protect your code also protect the runtime.
 As there is no dynamic code loading when using normal JVM bytecode, the runtime functions aren't exposed to attackers.
@@ -226,7 +220,7 @@ On balance, this is a clear security win.
 
 ### What about side-channel attacks?
 
-Please see [side channel attacks](security.md#side-channel-attacks).
+Please see [side channel attacks](https://github.com/R3Conclave/conclave-core-sdk/wiki/Improve-security-of-enclaves#side-channel-attacks).
 
 ## Development and deployment
 
@@ -234,7 +228,7 @@ Please see [side channel attacks](security.md#side-channel-attacks).
 
 Conclave requires at least Java 8 to build and run an enclave application. Java 17 (LTS) is recommended.
 
-### At which points in time is a connection with Intel needed?
+### At which point in time is a connection with Intel needed?
 
 As Intel's latest processors use DCAP attestation, you don't need to connect with Intel anymore. For example, no direct 
 connection to Intel is required on Microsoft Azure. Azure runs caching proxies in-cloud, and Conclave uses them 
@@ -242,13 +236,12 @@ automatically.
 
 ### Can I deploy Conclave applications on-premise?
 
-Conclave recommends to deploy enclaves on modern Azure virtual machines like DC4s_V3 that support the latest 
-attestation protocols. However, on-premise deployment is possible. Please [reach out to us on discord](https://discord.gg/zpHKkMZ8Sw)
-for more information about on-premise deployment. 
+Conclave recommends deploying enclaves on modern Azure virtual machines like DC4s_V3 that support the latest 
+attestation protocols. However, on-premise deployment is possible.
 
 ### Can I print debug output to the console from my enclave?
 
-Conclave enclaves built for debug and simulation support output to the console from inside the enclave using
+Conclave enclaves built for debugging and simulation support output to the console from inside the enclave using
 `System.out.println()`.
 
 You cannot print to the console on release builds. You can call `System.out.println()` in release builds of enclaves,
@@ -270,15 +263,13 @@ shared libraries on the enclave.
 * You don't allocate enough RAM to Docker while working on Windows/macOS. Please allocate at least 6GB of RAM or more to
 Docker to avoid this issue.
 
-You don't need to do builds all the time when working on an enclave. Instead, you can use [mock mode](mockmode.md) to
-directly load the enclave code into the host JVM, which gives a regular Java development experience.
+You don't need to do builds all the time when working on an enclave. Instead, you can use [mock mode](https://github.com/R3Conclave/conclave-core-sdk/wiki/Mock-Mode) to directly load the enclave code into the host JVM, which gives a regular Java development experience.
 
-If you need help, please [talk to us on discord](https://discord.gg/zpHKkMZ8Sw).
 
 ### Can you use Java object serialization with Conclave?
 
 Yes, check our documentation on
-[serialization configuration files](enclave-configuration.md#serializationconfigurationfiles).
+[serialization configuration files](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration).
 
 ### How do I control the native image parameters?
 
@@ -297,36 +288,12 @@ all its subdirectories automatically and passes all the files to the native imag
 
 You can inspect the file `enclave/build/conclave/app-resources-config.json` to see which resources have been detected.
 
-### Will my application lose data if the server hardware fails while the enclave is running?
+### Will my application lose data if the server hardware fails while the enclave runs?
 
-You can use Conclave's [Key Derivation Service (KDS)](#kds-detail.md) to avoid this. You can also use KDS to ensure that
+You can use Conclave's [Key Derivation Service (KDS)](https://github.com/R3Conclave/conclave-core-sdk/wiki/Key-Derivation-Service-(KDS)) to avoid this. You can also use KDS to ensure that
 your application runs fine when a cloud service provider transfers your enclave from one physical machine to another.
 
 ## Alternative technologies
-
-### Do you support AMD SEV?
-
-We don't support AMD SEV now. We may consider it for a future release. If you would like Conclave to support AMD SEV,
-please [let us know on discord](https://discord.gg/zpHKkMZ8Sw). 
-
-Intel is also working on an SEV-equivalent feature for protecting entire (Linux) virtual machines from
-the host hardware. We will consider to add support for this also in the future.
-
-### Do you plan to support ARM TrustZone?
-
-Not at this time. ARM TrustZone doesn't support remote attestation. We will re-evaluate when TrustZone supports remote 
-attestation.
-
-### Do you plan to support AWS/Nitro?
-
-Currently, we don't have plans to support Nitro as it's not an enclave. Nitro is Amazon's in-house security technology 
-that restricts AWS employees from accessing custom servers.
-
-### Do you have plans to support cloud providers as the root of trust?
-
-Some cloud providers allow you to generate an attestation-like structure that asserts what disk image was used to boot a
-virtual machine. For cases where you're willing to trust a cloud provider but still want an auditable code module as
-part of your app, we may consider adding support for this in the future.
 
 ### Why are you using Intel SGX versus mathematical techniques?
 
@@ -334,7 +301,4 @@ Mathematically-based secure multi-party computation and zero-knowledge proof are
 problems. These problems include high complexity, low performance, lack of stability, and difficulty to use without
 intensive training.
 
-SGX is relatively simple, high performance, easy-to-use, and stable over time.
-
-However, we acknowledge the limits of relying on hardware-based solutions and are interested in bringing circuit-based
-cryptographic algorithms to market one day.
+SGX is relatively simple, high-performance, easy to use, and stable over time.
