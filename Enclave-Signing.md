@@ -3,9 +3,9 @@
 Enclaves must be signed. With modern SGX servers you may self-sign your enclaves, but, a signature is still
 required. This section covers:
  
-* *Why* signing is required
-* *Who* can sign enclaves
-* *How* to sign your enclaves
+* Why signing is required?
+* Who can sign enclaves?
+* How to sign your enclaves?
 
 ## Why is signing required?
 
