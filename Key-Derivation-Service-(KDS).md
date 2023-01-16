@@ -1,6 +1,6 @@
 # Persisting data with the Key Derivation Service (KDS)
 
-R3 offers the Key Derivation Service (KDS) for any Conclave enclave to obtain stable keys for persisting data. These 
+The Key Derivation Service (KDS) gives stable keys for any Conclave enclave to persist data. These 
 stable keys enable an enclave to encrypt data on an untrusted data store and retrieve data when needed. With the KDS,
 an enclave can restore its state after a restart, even from a different physical system.
 
@@ -74,7 +74,7 @@ hash measurement of the enclave. So, it can't be tampered with after the enclave
 detected, as the change in hash measurement would be apparent in a remote attestation of the enclave.
 
 This design enables enclaves to mandate which other enclaves could access their keys. So, there is no need 
-for a central administrator to provide access. The [KDS cluster](kds-cluster.md) uses this design to hold the master 
+for a central administrator to provide access. The KDS cluster uses this design to hold the master 
 key in a decentralized fashion and derive the keys needed for production enclaves.
 
 ## Deriving keys from the key specification
@@ -82,7 +82,7 @@ key in a decentralized fashion and derive the keys needed for production enclave
 The KDS generates the key for the enclave by deriving it from the master key using an HMAC Key Derivation Function 
 (HKDF), passing the key specification as parameters to the function.
 
-![](images/kds_key_derivation.png)
+![kds_key_derivation](https://user-images.githubusercontent.com/108324937/212650190-55c0cc3b-b7be-44ac-93e7-ea3f7198e4ff.png)
 
 In the diagram above, an enclave built using Conclave requests a key from the KDS. This request is based on the 
 configuration provided inside the enclave code. It includes the key specification, consisting of the type of master 
@@ -98,10 +98,9 @@ securely sends the resulting unique key back to the Conclave enclave.
 ## Validation of key requests
 
 When a developer configures their enclave, they specify a key policy constraint for the key that the enclave will 
-request from the KDS. This constraint is very similar to the [`EnclaveConstraint`](api/-conclave%20-core/com.r3.conclave.common/-enclave-constraint/index.html)
-that a client application uses to determine whether to trust an enclave.
+request from the KDS. This constraint is very similar to the [`EnclaveConstraint`](api/-conclave%20-core/com.r3.conclave.common/-enclave-constraint/index.html) that a client application uses to determine whether to trust an enclave.
 
-![](images/kds_validate_enclave.png)
+![kds_validate_enclave](https://user-images.githubusercontent.com/108324937/212650439-46826b74-1b2f-4291-bf65-6bf6f58d3a01.png)
 
 The KDS sends a key to an enclave only if the enclave passes certain validation checks. The KDS verifies the
 [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html) report from 
@@ -125,14 +124,16 @@ The KDS runs inside a Conclave enclave. So, the KDS has the same protections and
 can use remote attestation to prove the following:
 
 * The exact code running inside the KDS.
-* The signing key used to sign the enclave.
+* The signing key to sign the enclave.
 * The KDS is running on a secure Intel SGX platform.
 
 The application enclave uses remote attestation via its [`EnclaveInstanceInfo`](api/-conclave%20-core/com.r3.conclave.common/-enclave-instance-info/index.html)
 to prove its status to the KDS. Similarly, the KDS uses remote attestation via its own `EnclaveInstanceInfo` to
 prove it's a valid, uncompromised KDS instance.
 
-![](images/kds_key_exchange.png)
+
+![kds_key_exchange](https://user-images.githubusercontent.com/108324937/212650887-05926719-e49a-47c3-a1db-64611846f5ed.png)
+
 
 This process happens behind the scenes to developers using the Conclave Core SDK. The SDK and the KDS together perform
 all required steps to ensure a secure key exchange.
