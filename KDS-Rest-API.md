@@ -136,7 +136,7 @@ correct constraint can't be accessed using a tampered key specification.
 | kdsAttestationReport  | The `EnclaveInstanceInfo` in Base64 of the KDS enclave. The application enclave should validate this report before trusting the private key returned by the KDS enclave.                                                                                                                                                                                                                                                                                                                                   |
 | encryptedPrivateKey   | A Base64 field that contains the private key packaged as a Mail object encrypted using the application enclave's key. The application enclave decrypts the Mail object to extract the private key. The envelope in the Mail object contains the name, masterKeyType, and policyConstraint parameters of the KDS request. These parameters must be checked against the parameters in the original request to verify that the KDS derived the keys correctly. See below for how to deserialize the envelope. |
 
-#### How to Deserialize the Envelope
+#### How to deserialize the envelope
 
 The envelope in the private key Mail is a byte array structured as below.
 
