@@ -121,7 +121,7 @@ There are three types of master keys with different trust models:
 
 | Master key type                                                                                                      | Description                                                                                                                                                                                                                                  |
 |----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`cluster`](api/-conclave%20-core/com.r3.conclave.common.kds/-master-key-type/-c-l-u-s-t-e-r/index.html)             | A production-ready master key that resides entirely within SGX enclaves. Read the [KDS cluster page](kds-cluster.md) for more information.                                   |
+| [`cluster`](api/-conclave%20-core/com.r3.conclave.common.kds/-master-key-type/-c-l-u-s-t-e-r/index.html)             | A production-ready master key that resides entirely within SGX enclaves.                                    |
 | [`azure_hsm`](api/-conclave%20-core/com.r3.conclave.common.kds/-master-key-type/-a-z-u-r-e_-h-s-m/index.html)        | A production-ready master key which is backed by an [Azure Key Vault](https://docs.microsoft.com/en-us/azure/key-vault/general/overview). The key is end-to-end encrypted. However, users of this key are assuming trust in Microsoft Azure. |
 | [`development`](api/-conclave%20-core/com.r3.conclave.common.kds/-master-key-type/-d-e-v-e-l-o-p-m-e-n-t/index.html) | A stable master key which is not suitable for production. You can use it to test KDS integration. Release mode enclaves cannot use this key type.                                                                                            |
 
@@ -143,7 +143,7 @@ The `constraint` property of `policyConstraint` is similar to the [`EnclaveConst
 object, which is used to attest a Conclave enclave.
 
 When the KDS receives a request for a key, the KDS attests that the key policy constraint matches the details of the 
-requesting enclave before releasing a derived key. Just like Conclave attestation, it follows the [enclave constraints DSL](constraints.md).
+requesting enclave before releasing a derived key. Just like Conclave attestation, it follows the [enclave constraints DSL](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Constraints).
 
 ### Setting the `useOwnCodeHash` and `useOwnCodeSignerAndProductID` properties
 
@@ -273,7 +273,7 @@ var kdsKeySpec = new KDSKeySpec(
   different key. This can be used to generate separate keys by purpose.
 - `masterKeyType` - The type of master key to use for the derivation (see [`MasterKeyType`](api/-conclave%20-core/com.r3.conclave.common.kds/-master-key-type/index.html)).
 - `policyConstraint` - A string that specifies the constraints the enclave must meet to derive the corresponding
-   private key and decrypt messages. The string should be in the [enclave constraints DSL](constraints.md) format.
+   private key and decrypt messages. The string should be in the [enclave constraints DSL](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Constraints) format.
 
 ### Using the KDS post office builder
 
