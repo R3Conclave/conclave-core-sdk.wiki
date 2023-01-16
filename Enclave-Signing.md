@@ -13,20 +13,16 @@ Signing requirements are a part of the Intel SGX architecture. The enclave signa
 
 1. Linking different enclave versions together into an upgrade path, so new enclaves can decrypt data stored by or sent
    to old enclaves.
-2. Authorising which enclaves can be executed on a host.
+2. Authorizing which enclaves can be executed on a host.
 
 Restricting which enclaves can launch on a host ensures that datacenter providers aren't hosting server processes they 
-can't examine or turn over to law enforcement. It also makes it harder for people to write malware with un-debuggable 
-cores, and is part of the privacy (anti-tracking) infrastructure in SGX.
+can't examine or turn over to law enforcement. It also makes it harder for people to write malware with cores that can't be debugged. It is also a part of the privacy (anti-tracking) infrastructure in SGX.
 
 Using signatures to link binaries into a single upgrade path is the same technique used by Android and iOS to move
 permissions and stored data from old to new apps.
 
-Signing is also used to authorise which enclaves can start. By default Intel chips won't start an enclave unless it's 
-signed by an Intel key, but this behaviour can be changed and on Azure (see ["Deploying to Azure"](machine-setup.md)),
-enclaves can be self-signed. If you want to use older hardware, getting it whitelisted by Intel is free and can be done 
-quickly. 
-It's a similar process to getting an SSL certificate but using different tools.
+Signing is also used to authorize which enclaves can start. By default Intel chips won't start an enclave unless it's 
+signed by an Intel key, but this behavior can be changed and on Azure (see ["Deploying to Azure"](https://github.com/R3Conclave/conclave-core-sdk/wiki/Machine-setup-for-Azure-deployment)), enclaves can be self-signed. If you want to use older hardware, getting it whitelisted by Intel is free and can be done quickly. It's a similar process to getting an SSL certificate but using different tools.
 
 On Xeon E CPUs with Intel FLC support in the chipset, and a recent enough kernel driver, the owner can add their 
 own whitelisting authorities via BIOS/UEFI firmware settings. This means they can replace the default "must be approved
@@ -47,8 +43,6 @@ Firstly, [get a commercial license](https://software.intel.com/en-us/sgx/request
 process and doesn't cost anything or impose other requirements. Following the instructions provided on that page 
 should allow you to get a signing key.
 
-!!! tip
-    It's up to you whether to store the key in an HSM.
 
 ### Signing configurations
 
@@ -190,8 +184,7 @@ The task makes the following two Gradle invocations equivalent:
 ./gradlew :enclave:generateEnclaveSigningMaterialRelease
 ```
 
-See the [tutorial](running-hello-world.md) and the `hello-world` [sample](https://github.com/R3Conclave/conclave-tutorials/blob/HEAD/hello-world/host/build.gradle)
-for an example of this configuration.
+See the [tutorial](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave) and the `hello-world` [sample](https://github.com/R3Conclave/conclave-tutorials/blob/HEAD/hello-world/host/build.gradle) for an example of this configuration.
 
 #### Generate the signing material
 
