@@ -5,7 +5,7 @@ This property is called renewability. For Intel SGX, renewability is obtained vi
 
 ## What is a TCB?
 
-The *trusted computing base* is defined as the set of computing technologies that must be working correctly and not be
+The *Trusted Computing Base (TCB)* is the set of computing technologies that must work correctly and not be
 malicious or compromised for a security system to operate. The larger a TCB is, the more easily something can 
 go wrong. In SGX, the TCB is very small relative to comparable systems. It consists of:
 
