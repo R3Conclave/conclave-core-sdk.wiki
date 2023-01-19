@@ -7,10 +7,10 @@ convenience, it is useful to be able to run your enclave code directly within th
 the build time for simulation, debug, and release enclaves can be quite high.
 
 With mock mode, the enclave class runs in the same JVM as the host, so interactions between the enclave
-and host are all just regular function calls. You can expect very short build times, step through using a debugger 
+and host are just regular function calls. You can expect very short build times, step through using a debugger 
 and enjoy the regular Java development experience.
 
-!!!tip
+Note
     To debug your host application in mock mode from IntelliJ, find the `:host:run` task in the Gradle menu, add the `-PenclaveMode=mock` argument to the run configuration, and then run the task in debug mode.
 
 ## Using mock mode
@@ -42,11 +42,11 @@ current classpath. If the enclave class is present in the classpath, it will ass
 load the enclave code directly. Secondly, it looks in the resources for a JAR file that contains a simulation, 
 debug or release enclave. If that is present, it is unpacked and loaded.
 
-If the enclave class is on the classpath _and_ the enclave JAR file is present then the host will throw an exception
+If the enclave class is on the classpath and the enclave JAR file is present, the host will throw an exception
 stating that multiple enclave classes have been found. To avoid this, you need to carefully configure the
 dependencies in your host project to ensure only a single enclave is present.
 
-In most cases, you do not require the enclave classes within the host project so all you need to do is set the
+In most cases, you do not require the enclave classes within the host project. So, all you need to do is set the
 enclave project as a `runtimeOnly` dependency. This will then work for all enclave configurations:
 
 ```groovy
@@ -72,51 +72,45 @@ if (mode == "mock") {
 ## Accessing the enclave from the mock host
 
 When using mock mode, the host provides access to the enclave instance via the
-[`EnclaveHost.mockEnclave`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/get-mock-enclave.html) property. If you
-want to look at the internal state of your enclave you can cast this property to your actual enclave class type.
+`EnclaveHost.mockEnclave` property. If you
+want to look at the internal state of your enclave, you can cast this property to your actual enclave class type.
 
 ```java
 ReverseEnclave reverseEnclave = (ReverseEnclave)mockHost.getMockEnclave();
 ```
 
-!!! notice
+**Note**
 
-    The `EnclaveHost.mockEnclave` property can only be used with mock enclaves. The host does not have access to internal
-    enclave state for any other enclave type. If you attempt to access the property on a non-mock enclave then
-    `IllegalStateException` will be thrown.
+The `EnclaveHost.mockEnclave` property can only be used with mock enclaves. The host does not have access to internal enclave state for any other enclave type. If you attempt to access the property on a non-mock enclave then `IllegalStateException` will be thrown.
 
 ## Mock mode configuration
 
-When you build an enclave in release, debug mode or simulation mode, there are certain environmental parameters
+When you build an enclave in release, debug mode, or simulation mode, there are certain environmental parameters
 that are defined by the trusted computing base and the Conclave configuration.
 
 In mock mode, instead of being defined by the platform, these parameters are defined using the
-[`MockConfiguration`](api/-conclave%20-core/com.r3.conclave.common/-mock-configuration/index.html)
-class which is subsequently passed to [`EnclaveHost.load`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/load.html).
+`MockConfiguration` class which is subsequently passed to `EnclaveHost.load`.
 This class can be used to configure these parameters for use 
 when the mock enclave is loaded. This is useful to allow test cases to be written for checking correct enclave operation around
 version increments and rollbacks.
 
-!!! notice
-    `MockConfiguration` is only applied when using mock mode. If you provide a mock configuration when loading a non-mock enclave
-    then it is ignored.
  
 
-The [`MockConfiguration`](api/-conclave%20-core/com.r3.conclave.common/-mock-configuration/index.html) class allows configuration of 
+The `MockConfiguration` class allows the configuration of 
 the following properties. The table below describes each property and
 shows the SGX equivalent parameter for information.
 
 | Property | SGX Equivalent | Allowed values | Default Value | Description |
 | -------- | -------------- | -------------- | ------------- | ----------- |
-| codeHash | MRENCLAVE | 32 byte array | SHA256(enclave class name) | Specifies an array of bytes to use as the enclave code hash measurement. |
+| codeHash | MRENCLAVE | 32 byte array | SHA256(enclave class name) | Specifies an array of bytes for the enclave code hash measurement. |
 | codeSigningKeyHash | MRSIGNER | 32 byte array | 32 zero bytes | Specifies an array of bytes to use as a hash of the public key used to sign the enclave. The mock enclave will create a public/private key pair based on this value. |
-| productID | ISVProdId | 1-65535 | 1 | The mock product ID of the enclave, used to uniquely identify enclaves signed with the same signing key.  |
+| productID | ISVProdId | 1-65535 | 1 | The mock product ID of the enclave, is used to uniquely identify enclaves signed with the same signing key.  |
 | revocationLevel | ISVSVN | 0-65534 | 0 | The mock revocation level of the enclave. |
-| tcbLevel | CPUSVN | 1-65535 | 1 | A mock version number that defines the TCB level, or version number of the TCB. This is equivalent to the SGX CPUSVN but because Conclave uses an integer, the tcbLevel is ordered allowing for easy testing of [TCB recovery](renewability.md#mock-mode-and-the-sgx-cpusvn). |
+| tcbLevel | CPUSVN | 1-65535 | 1 | A mock version number that defines the TCB level, or version number of the TCB. This is equivalent to the SGX CPUSVN but because Conclave uses an integer, the TCBLevel is ordered allowing for easy testing of [TCB recovery](https://github.com/R3Conclave/conclave-core-sdk/wiki/Renewability-and-TCB-Recovery). |
 
-If you do not provide a [`MockConfiguration`](api/-conclave%20-core/com.r3.conclave.common/-mock-configuration/index.html) when loading 
-a mock enclave then the default values are used. 
-If you want to specify your own `MockConfiguration` you can configure these properties when loading the
+If you do not provide a `MockConfiguration` when loading 
+a mock enclave, the default values are used. 
+If you want to specify your own `MockConfiguration`, you can configure these properties when loading the
 enclave via the host using code similar to this:
 
 ```java
@@ -127,4 +121,4 @@ config.setCodeSigningKeyHash(SHA256Hash.parse("123456789012345678901234567890123
 EnclaveHost mockHost = EnclaveHost.load("com.r3.conclave.sample.enclave.ReverseEnclave", config);
 ```
 
-See [here for more information on CPUSVN](renewability.md#mock-mode-and-the-sgx-cpusvn).
+See [here for more information on CPUSVN](https://github.com/R3Conclave/conclave-core-sdk/wiki/Renewability-and-TCB-Recovery).
