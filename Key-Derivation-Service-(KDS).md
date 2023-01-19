@@ -149,7 +149,7 @@ The following table describes the different types of master keys.
 | Master key type              | Description                                                                                                                                                                                           |
 |------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `MasterKeyType.DEVELOPMENT`  | Use it to develop enclaves in mock, simulation, and debug mode. Please don't use it to derive keys for production enclaves.                                                                           |
-| `MasterKeyType.CLUSTER`      | Use it to derive enclave keys in production enclaves. This master key exists across a [cluster of KDS nodes](kds-cluster.md) to increase availability and reduce the chance of losing the master key. |
+| `MasterKeyType.CLUSTER`      | Use it to derive enclave keys in production enclaves. This master key exists across a cluster of KDS nodes to increase availability and reduce the chance of losing the master key. |
 | `MasterKeyType.AZURE_HSM`    | Use it to derive enclave keys in production enclaves if your application can trust Azure. This master key is backed by a [FIPS compliant](https://en.wikipedia.org/wiki/FIPS_140-2) Azure HSM.        |
 
 
