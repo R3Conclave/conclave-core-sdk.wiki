@@ -1,7 +1,6 @@
 # Deploying to Azure
 
-The most efficient way to deploy a Conclave application is to use an Azure virtual machine. However, if you like 
-to know about on-premise deployment, please [reach out to us on discord](https://discord.gg/zpHKkMZ8Sw).
+The most efficient way to deploy a Conclave application is to use an Azure virtual machine..
 
 ## Attestation
 
@@ -55,12 +54,10 @@ sudo usermod -aG sgx_prv $USER
 
 You have set up your Azure VM successfully.
 
-To make the enclave use the DCAP protocol for attestation, use the
-[`AttestationParameters.DCAP`](https://docs.conclave.net/api/-conclave%20-core/com.r3.conclave.host/-attestation-parameters/-d-c-a-p/-attestation-parameters.-d-c-a-p.html)
-class when starting the enclave using
-[`EnclaveHost.start`](https://docs.conclave.net/api/-conclave%20-core/com.r3.conclave.host/-enclave-host/start.html).
+To make the enclave use the DCAP protocol for attestation, use the `AttestationParameters.DCAP` class when starting the enclave using
+`EnclaveHost.start`.
 
 When using a Conclave application on Azure, you should remember that Azure does not guarantee access to the same 
 machine on reboot. As encrypted secrets are strictly tightened to the Intel SGX CPU running the VM, you might lose data 
 if Azure moves the VM to a different machine. To prevent data loss, you need to use the
-[Key Derivation Service](kds-detail.md) (KDS).
+[Key Derivation Service](https://github.com/R3Conclave/conclave-core-sdk/wiki/Key-Derivation-Service-(KDS)) (KDS).
