@@ -1,35 +1,35 @@
 # Building enclaves in Mock Mode
 
-Conclave provides a number of different [modes](enclave-modes.md) when building your enclave, supporting different stages of the development
-cycle. Release, debug, and simulation modes all require a Linux environment in order to run. This does not prevent
-running a simulation enclave on macOS or Windows if you load and run you project in a Docker container, but for
+Conclave provides a number of different [modes](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes) when building your enclave, supporting different stages of the development
+cycle. Release, debug, and simulation modes require a Linux environment to run. This does not prevent
+running a simulation enclave on macOS or Windows if you load and run your project in a Docker container, but for
 convenience, it is useful to be able to run your enclave code directly within the host environment. In addition, 
-the build time for simulation, debug and release enclaves can be quite high.
+the build time for simulation, debug, and release enclaves can be quite high.
 
 With mock mode, the enclave class runs in the same JVM as the host, so interactions between the enclave
 and host are all just regular function calls. You can expect very short build times, step through using a debugger 
 and enjoy the regular Java development experience.
 
 !!!tip
-    To debug your host application in mock mode from IntelliJ, find the `:host:run` task in the gradle menu, add the `-PenclaveMode=mock` argument to the run configuration, and then run the task in debug mode.
+    To debug your host application in mock mode from IntelliJ, find the `:host:run` task in the Gradle menu, add the `-PenclaveMode=mock` argument to the run configuration, and then run the task in debug mode.
 
 ## Using mock mode
 
-Mock mode can be used in two different ways, depending on whether the enclave is being loaded from outside or inside
+The mock mode can be used in two different ways, depending on whether the enclave is being loaded from outside or inside
 the enclave module.
 
 ### Outside the enclave module
-Outside enclave module, The mode can be set when adding a Gradle dependency, just like any other mode:
+Outside the enclave module, The mode can be set when adding a Gradle dependency, just like any other mode:
 ```groovy
 dependencies {
     runtimeOnly project(path: ":enclave", configuration: "mock")
 }
 ```
 
-See [Setting the enclave mode](enclave-modes.md#set-the-enclave-mode) for more details.
+See [Setting the enclave mode](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Modes) for more details.
 
 ### Inside the enclave module
-When creating an [`EnclaveHost`](api/-conclave%20-core/com.r3.conclave.host/-enclave-host/index.html) inside the enclave module, 
+When creating an `EnclaveHost` inside the enclave module, 
 Conclave will automatically create it in mock mode.
 This means any tests you define in the enclave module will automatically use mock mode - you can write your tests to load 
 and call the enclave without having to explicitly configure a mock enclave.
@@ -37,16 +37,16 @@ For tests to use any other mode, they must be defined outside the enclave module
 
 ## Mock mode and the host classpath
 
-When loading an enclave from the host, Conclave looks in two places for the enclave class. Firstly, it looks on the
-current classpath. If the enclave class is present in the classpath then it will assume a mock configuration and
+Conclave looks in two places for the enclave class when loading an enclave from the host. Firstly, it looks on the
+current classpath. If the enclave class is present in the classpath, it will assume a mock configuration and
 load the enclave code directly. Secondly, it looks in the resources for a JAR file that contains a simulation, 
 debug or release enclave. If that is present, it is unpacked and loaded.
 
 If the enclave class is on the classpath _and_ the enclave JAR file is present then the host will throw an exception
-stating that multiple enclave classes have been found. In order to avoid this you need to carefully configure the
+stating that multiple enclave classes have been found. To avoid this, you need to carefully configure the
 dependencies in your host project to ensure only a single enclave is present.
 
-In most cases you do not require the enclave classes within the host project so all you need to do is set the
+In most cases, you do not require the enclave classes within the host project so all you need to do is set the
 enclave project as a `runtimeOnly` dependency. This will then work for all enclave configurations:
 
 ```groovy
