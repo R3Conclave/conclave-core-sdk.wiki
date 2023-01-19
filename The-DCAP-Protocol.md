@@ -1,7 +1,7 @@
 ## The DCAP protocol
 
 Intel SGX uses the Data Center Attestation Primitives (DCAP) protocol to prove what code runs in an enclave. DCAP is 
-also known as _ECDSA attestation_.
+also known as _ Elliptic Curve Digital Signature Algorithm (ECDSA) Attestation_.
 
 In DCAP, repeated attestation requests are served from a cache rather than forwarded to Intel. A newly installed
 machine obtains a machine certificate from Intel via the cache, which may then be persisted to disk. All this is
@@ -57,9 +57,7 @@ use the following command:
 You also need a [subscription](https://api.portal.trustedservices.intel.com/provisioning-certification) to use 
 Intel's DCAP plugin. You must also set up a Provisioning Certificate Caching Service (PCCS). Intel provides an 
 example and some instructions [here](https://github.com/intel/SGXDataCenterAttestationPrimitives/blob/master/QuoteGeneration/pccs/README.md). 
-If you like to use Intel's reference implementation of their [PCCS service](https://github.com/intel/SGXDataCenterAttestationPrimitives/blob/master/QuoteGeneration/pccs),
-then you might need to provide data in the correct format for Conclave. Please [let us know](mailto:conclave@r3.com) if 
-you need to set this up.
+
 
 ### Azure DCAP Client
 
@@ -81,13 +79,12 @@ If you plan to use a Docker container with DCAP hardware, you must map two diffe
 docker run --device /dev/sgx/enclave --device /dev/sgx/provision ...
 ```
 
-!!!Note
+**Note**
 
-    Azure offers a "Confidential Kubernetes" service. At this time, we haven't tested Conclave with that. If you try it,
-    [let us and the community know](conclave-discuss@groups.io) if it works.
+Azure offers a "Confidential Kubernetes" service. At this time, we haven't tested Conclave with that.
 
 ## Running a Conclave Application
-After setting up the machine, you can follow the [Compiling and running](running-hello-world.md) tutorial to run the `hello-world` sample.
+After setting up the machine, you can follow the [Compiling and running](https://github.com/R3Conclave/conclave-core-sdk/wiki/Run-an-enclave) tutorial to run the `hello-world` sample.
 
 The sample is configured to use DCAP attestation with the following line in `Host.java`:
 
