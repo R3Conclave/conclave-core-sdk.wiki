@@ -11,16 +11,13 @@ the performance difference and how they vary between variety of benchmarks taken
 
 The configuration used to perform the benchmarks were:
 1) Warmup iteration: 10 
-2) Number of iteration for each benchmark: 100
+2) Number of iterations for each benchmark: 100
 3) Azure machine series: Standard DC4s v3 (4 vcpus - Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 32 GiB memory)
 4) Operating system: Ubuntu 20.04.5 LTS 
 5) Conclave version: 1.3
 
-!!! note
-	The "empty" benchmark is measuring the overhead of entering and exiting the enclave, without doing any
-	work. As entering/exiting triggers a variety of hardware mechanisms designed to block side channel attacks this is
-	naturally expensive relative to the cost of a regular function call, however, once the enclave is doing real work
-	this transition cost becomes less relevant.
+**Note**
+The "empty" benchmark measures the overhead of entering and exiting the enclave, without doing any work. As entering/exiting triggers various hardware mechanisms designed to block side channel attacks this is expensive relative to the cost of a regular function call. However, this transition cost becomes less relevant when the enclave is doing real work.
 
 | Benchmark    | SGX   | Score (ops/s) | Score Delta (%) | Error (ops/s) | Error (%) |
 |--------------|-------|---------------|-----------------|---------------|-----------|
