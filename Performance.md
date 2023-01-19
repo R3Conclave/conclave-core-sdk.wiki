@@ -17,6 +17,7 @@ The configuration used to perform the benchmarks were:
 5) Conclave version: 1.3
 
 **Note**
+
 The "empty" benchmark measures the overhead of entering and exiting the enclave, without doing any work. As entering/exiting triggers various hardware mechanisms designed to block side channel attacks this is expensive relative to the cost of a regular function call. However, this transition cost becomes less relevant when the enclave is doing real work.
 
 | Benchmark    | SGX   | Score (ops/s) | Score Delta (%) | Error (ops/s) | Error (%) |
