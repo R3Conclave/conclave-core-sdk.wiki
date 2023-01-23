@@ -3,7 +3,7 @@
 ## 1.3.1
 
 To make deploying enclaves built with Conclave easier, files containing the enclave code hash and signer are now generated when an enclave is built. See [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/Enclave-Configuration) for more information.
-Added support for the Intel PCCS (Provisioning certificate caching service) and Intel DCAP plugin. See [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/The-DCAP-Protocol) for more information.
+Added support for the Intel PCCS (Provisioning certificate caching service) and Intel DCAP plugin. See [here](https://github.com/R3Conclave/conclave-core-sdk/wiki/The-DCAP-Protocol#intel-dcap-client) for more information.
 
 ## 1.3
 
