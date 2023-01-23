@@ -55,8 +55,11 @@ use the following command:
 `sudo apt-get install libsgx-dcap-default-qpl`
 
 You also need a [subscription](https://api.portal.trustedservices.intel.com/provisioning-certification) to use 
-Intel's DCAP plugin. You must also set up a Provisioning Certificate Caching Service (PCCS). Intel provides an 
-example and some instructions [here](https://github.com/intel/SGXDataCenterAttestationPrimitives/blob/master/QuoteGeneration/pccs/README.md). 
+Intel's DCAP plugin. From release 1.3.1, Conclave supports Intel PCCS (Provisioning certificate caching service). To use Intel PCCS, uncomment the following line in `/etc/sgx_default_qcnl.conf` file. 
+
+`"pccs_api_version": "3.1"`
+
+Please also refer to Intel's example and some instructions [here](https://github.com/intel/SGXDataCenterAttestationPrimitives/blob/master/QuoteGeneration/pccs/README.md). 
 
 
 ### Azure DCAP Client
