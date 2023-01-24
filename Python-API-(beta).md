@@ -1,5 +1,3 @@
-# Python API
-
 There is a **beta** enclave Python API, which mirrors some of the Java API and has been ported to the following global functions:
 * `on_enclave_startup()` - equivalent to [`onStartup`](https://docs.conclave.net/api/-conclave%20-core/com.r3.conclave.enclave/-enclave/on-startup.html)
 * `on_enclave_shutdown()` - equivalent to [`onShutdown`](https://docs.conclave.net/api/-conclave%20-core/com.r3.conclave.enclave/-enclave/on-shutdown.html)
