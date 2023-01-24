@@ -40,6 +40,9 @@ conclave {
     enablePersistentMap = false
     maxPersistentMapSize = "16m"
     maxThreads = 10
+    runtime = graalvm
+    enclaveSize = "4G"
+    buildInDocker = true
     supportLanguages = ""
     reflectionConfigurationFiles.from("config.json")
     serializationConfigurationFiles.from("serialization.json")
@@ -147,6 +150,44 @@ can create inside the enclave.
 The `maxThreads` option defines how many EPC slots are available for threads that are simultaneously
 active inside the enclave. Setting a higher number for this results in a larger SGX EPC memory requirement
 for the enclave even if not all the thread slots are currently in use inside the enclave.
+
+### runtime
+_Default:_ graalvm
+
+You can choose gramine as your enclave's runtime by editing the runtime flag.
+
+`runtime = gramine`.
+
+
+For certain features to work, you might have to specify extra [Java modules](https://www.herongyang.com/Java-Tools/java-Option-list-modules-in-JDK.html) that are not part of the JDK. Please refer to [this example](https://github.com/R3Conclave/conclave-core-sdk/blob/master/integration-tests/tribuo/enclave/build.gradle) where extra Java modules are added separately:
+
+`extraJavaModules = ["java.logging", "java.xml"]`
+
+
+Gramine has the following advantages over GraalVM:
+
+* Supports Python/Machine Language (ML) libraries like Pytorch.
+* Supports reproducible builds.
+* Ability to load native Java and Python libraries.
+* No configuration needed for Java reflection.
+* Faster build time.
+
+However, GraalVM also has a few advantages over Gramine:
+
+* Smaller Trusted Computing Base (TCB).
+* Faster startup time.
+
+### enclaveSize
+Default: 4G
+
+This is an advanced setting that specifies the enclave size, and it is only relevant when the runtime setting is set to gramine. Keep in mind that the value must be a power of 2 (2, 4, 8, 16,...). Normally you would not need to specify the enclaveSize in your configuration as the default of 4G is sufficient for most applications. Change this setting only if you are seeing errors related to memory allocations when the enclave is starting up. You are advised to set the enclave size to 8G if you intend to run python code inside the enclave.
+
+!!! tip As with enclaveSize, the size is specified in bytes, but you can put a K, M, or G after the value to specify it in kilobytes, megabytes, or gigabytes respectively.
+
+### buildInDocker
+_Default:_ true
+
+If you are facing problems building enclaves in docker, you can turn the `buildInDocker` flag off. Please note that this option works only if you use `graalvm`. This option doesn't work for Gramine.
 
 ### deadlockTimeout
 _Default:_ `10`
