@@ -97,6 +97,30 @@ incrementally phasing out the previous version of the enclave, thus recovering f
 
 The revocation level should not be incremented on every new release, but only when security improvements have been made.
 
+### runtime
+_Default:_ graalvm
+
+You can choose gramine as your enclave's runtime by editing the runtime flag.
+
+`runtime = gramine`.
+
+For certain features to work, you might have to specify extra [Java modules](https://www.herongyang.com/Java-Tools/java-Option-list-modules-in-JDK.html) that are not part of the JDK. Please refer to [this example](https://github.com/R3Conclave/conclave-core-sdk/blob/master/integration-tests/tribuo/enclave/build.gradle) where extra Java modules are added separately:
+
+`extraJavaModules = ["java.logging", "java.xml"]`
+
+Gramine has the following advantages over GraalVM:
+
+* Supports Python/Machine Language (ML) libraries like Pytorch.
+* Supports reproducible builds.
+* Ability to load native Java and Python libraries.
+* No configuration needed for Java reflection.
+* Faster build time.
+
+However, GraalVM also has a few advantages over Gramine:
+
+* Smaller Trusted Computing Base (TCB).
+* Faster startup time.
+
 ### maxHeapSize
 _Default:_ `256m`
 
@@ -150,32 +174,6 @@ can create inside the enclave.
 The `maxThreads` option defines how many EPC slots are available for threads that are simultaneously
 active inside the enclave. Setting a higher number for this results in a larger SGX EPC memory requirement
 for the enclave even if not all the thread slots are currently in use inside the enclave.
-
-### runtime
-_Default:_ graalvm
-
-You can choose gramine as your enclave's runtime by editing the runtime flag.
-
-`runtime = gramine`.
-
-
-For certain features to work, you might have to specify extra [Java modules](https://www.herongyang.com/Java-Tools/java-Option-list-modules-in-JDK.html) that are not part of the JDK. Please refer to [this example](https://github.com/R3Conclave/conclave-core-sdk/blob/master/integration-tests/tribuo/enclave/build.gradle) where extra Java modules are added separately:
-
-`extraJavaModules = ["java.logging", "java.xml"]`
-
-
-Gramine has the following advantages over GraalVM:
-
-* Supports Python/Machine Language (ML) libraries like Pytorch.
-* Supports reproducible builds.
-* Ability to load native Java and Python libraries.
-* No configuration needed for Java reflection.
-* Faster build time.
-
-However, GraalVM also has a few advantages over Gramine:
-
-* Smaller Trusted Computing Base (TCB).
-* Faster startup time.
 
 ### enclaveSize
 Default: 4G
