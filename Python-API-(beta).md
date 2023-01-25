@@ -23,8 +23,7 @@ signed by the enclave's private signing key. This is equivalent to [`signer()`](
 in the Java API.
 
 Have a look at the [PyTorch sample](https://github.com/R3Conclave/conclave-samples/tree/master/pytorch) to see how 
-this API is used. If you need any help then please do [reach out](#community) and we'll be happy to help. If you also 
-have feedback on the API then we'd love to hear it.
+this API is used.
 
 ### How it works
 Under the hood, the Python support is implemented using an ["adapter" enclave](python-enclave-adapter/src/main/kotlin/com/r3/conclave/python/PythonEnclaveAdapter.kt) 
