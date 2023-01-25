@@ -1,3 +1,12 @@
+## Gramine
+
+The Gramine enclave runtime is a beta feature and does not offer all the features that the GraalVM runtime does. This includes:
+1. The persistent encrypted enclave filesystem
+2. Development on MacOS
+3. Enclave can only be deployed on Ubuntu 20.04
+
+## General
+
 1. Opening network sockets doesn't work. We plan to support opening *outbound* sockets in the future, but running
    socket-based *servers* inside an enclave is probably not the best way to use enclave technology. Please read
    about [Conclave Mail](https://github.com/R3Conclave/conclave-core-sdk/wiki/Conclave-Mail) to learn how to send messages to and from an enclave.
