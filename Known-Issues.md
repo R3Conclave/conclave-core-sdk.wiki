@@ -1,5 +1,3 @@
-# Known issues
-
 The Conclave API is stable. However, we may update Conclave Mail to support streaming access.
 You should expect to spend a few minutes updating your code between releases..
 
