@@ -1,5 +1,3 @@
-# API changes
-
 ## 1.3 to 1.4
 
 ### API changes
