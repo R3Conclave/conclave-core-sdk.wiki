@@ -1,5 +1,3 @@
-# Introduction to Conclave
-
 Welcome to the Conclave documentation. These pages cover what problems Conclave can solve, concepts and architecture, and how you can get started using Conclave.
 
 ## Why Conclave?
