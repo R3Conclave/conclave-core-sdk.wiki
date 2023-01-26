@@ -104,7 +104,7 @@ You can choose Gramine as your enclave's runtime by editing the runtime flag.
 
 `runtime = gramine`.
 
-For certain features to work, you might have to specify extra [Java modules](https://www.herongyang.com/Java-Tools/java-Option-list-modules-in-JDK.html) that are not part of the JDK. Please refer to [this example](https://github.com/R3Conclave/conclave-core-sdk/blob/master/integration-tests/tribuo/enclave/build.gradle) where extra Java modules are added separately:
+For certain features to work, you might have to specify extra [Java modules](https://www.herongyang.com/Java-Tools/java-Option-list-modules-in-JDK.html) that are not part of the JDK. Please refer to [this example](../blob/master/integration-tests/tribuo/enclave/build.gradle) where extra Java modules are added separately:
 
 `extraJavaModules = ["java.logging", "java.xml"]`
 
