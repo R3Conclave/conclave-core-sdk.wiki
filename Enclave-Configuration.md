@@ -121,6 +121,11 @@ However, GraalVM also has a few advantages over Gramine:
 * Smaller Trusted Computing Base (TCB).
 * Faster startup time.
 
+To deploy the Gramine-based enclave, you will need to install Gramine on Ubuntu 20.04. You can find instructions [here](https://gramine.readthedocs.io/en/stable/quickstart.html#install-gramine). You will also need to install the AESM service.
+You can find out what packages are needed by looking at this [Dockerfile](../../blob/master/containers/aesmd/Dockerfile).
+Gramine and AESM are not needed when building the enclave.
+
+
 ### maxHeapSize
 _Default:_ `256m`
 
